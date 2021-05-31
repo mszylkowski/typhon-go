@@ -9,6 +9,27 @@ Modules:
 
 > **Note:** To develop in VSCode, you'll need to open each module as a separate workspace.
 
+```bash
+# Map output per turn
+
+Food 🍎: [{5 8} {9 0} {2 6}]
+🟠 {orange [{1 4} {1 3} {2 3}] 54  }
+🟡 {yellow [{5 4} {5 3} {6 3} {6 2}] 16  }
+🟢 {green [{7 6} {7 7} {7 8}] 16  }
+🟣 {purple [{2 9} {1 9} {1 8}] 16  }
+⚫⚫⚫⚫⚫⚫⚫⚫⚫⚫⚫
+⚫🟪🟣⚫⚫⚫⚫⚫⚫⚫⚫
+⚫🟪⚫⚫⚫🍎⚫🟩⚫⚫⚫
+⚫⚫⚫⚫⚫⚫⚫🟩⚫⚫⚫
+⚫⚫🍎⚫⚫⚫⚫🟢⚫⚫⚫
+⚫⚫⚫⚫⚫⚫⚫⚫⚫⚫⚫
+⚫🟠⚫⚫⚫🟡⚫⚫⚫⚫⚫
+⚫🟧🟧⚫⚫🟨🟨⚫⚫⚫⚫
+⚫⚫⚫⚫⚫⚫🟨⚫⚫⚫⚫
+⚫⚫⚫⚫⚫⚫⚫⚫⚫⚫⚫
+⚫⚫⚫⚫⚫⚫⚫⚫⚫🍎⚫
+```
+
 ## Run commands
 
 Run either the server or simulate a state from the `requests` folder.
