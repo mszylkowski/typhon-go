@@ -37,13 +37,16 @@ func move(w http.ResponseWriter, r *http.Request) {
 	moveRequest.Board.PrintMap(true)
 	if err == nil {
 		snakeID := moveRequest.You.ID
-		bestMove, heuristic := adaptiveMinMax(&moveRequest.Board, snakeID)
+		bestMove, heuristic := adaptiveAlphaBeta(&moveRequest.Board, snakeID)
 		shout = fmt.Sprint("I like this game! ", heuristic)
 		move = bestMove
 	} else {
 		fmt.Printf("Error: %s", err.Error())
 	}
-	fmt.Printf("%s {Move: %s, Shout: %s in %s\n", moveRequest.You.ID, move, shout, time.Since(startTime))
+
+	byteValue, _ := json.Marshal(moveRequest)
+	fmt.Printf("%s {Move: %s, Shout: %s} in %s\n", moveRequest.You.ID, move, shout, time.Since(startTime))
+	fmt.Printf("JSON: %s\n", byteValue)
 	json.NewEncoder(w).Encode(PlayerResponse{
 		Move:  move,
 		Shout: shout},

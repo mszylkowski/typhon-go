@@ -1,7 +1,6 @@
 package main
 
 import (
-	"math/rand"
 	"sort"
 )
 
@@ -336,92 +335,92 @@ func (r *StandardRuleset) growSnake(snake *Snake) {
 	}
 }
 
-func (r *StandardRuleset) maybeSpawnFood(b *BoardState) error {
-	numCurrentFood := int32(len(b.Food))
-	if numCurrentFood < r.MinimumFood {
-		return r.spawnFood(b, r.MinimumFood-numCurrentFood)
-	} else if r.FoodSpawnChance > 0 && int32(rand.Intn(100)) < r.FoodSpawnChance {
-		return r.spawnFood(b, 1)
-	}
-	return nil
-}
+// func (r *StandardRuleset) maybeSpawnFood(b *BoardState) error {
+// 	numCurrentFood := int32(len(b.Food))
+// 	if numCurrentFood < r.MinimumFood {
+// 		return r.spawnFood(b, r.MinimumFood-numCurrentFood)
+// 	} else if r.FoodSpawnChance > 0 && int32(rand.Intn(100)) < r.FoodSpawnChance {
+// 		return r.spawnFood(b, 1)
+// 	}
+// 	return nil
+// }
 
-func (r *StandardRuleset) spawnFood(b *BoardState, n int32) error {
-	for i := int32(0); i < n; i++ {
-		unoccupiedPoints := r.getUnoccupiedPoints(b, false)
-		if len(unoccupiedPoints) > 0 {
-			newFood := unoccupiedPoints[rand.Intn(len(unoccupiedPoints))]
-			b.Food = append(b.Food, newFood)
-		}
-	}
-	return nil
-}
+// func (r *StandardRuleset) spawnFood(b *BoardState, n int32) error {
+// 	for i := int32(0); i < n; i++ {
+// 		unoccupiedPoints := r.getUnoccupiedPoints(b, false)
+// 		if len(unoccupiedPoints) > 0 {
+// 			newFood := unoccupiedPoints[rand.Intn(len(unoccupiedPoints))]
+// 			b.Food = append(b.Food, newFood)
+// 		}
+// 	}
+// 	return nil
+// }
 
-func (r *StandardRuleset) getUnoccupiedPoints(b *BoardState, includePossibleMoves bool) []Coord {
-	pointIsOccupied := map[int32]map[int32]bool{}
-	for _, p := range b.Food {
-		if _, xExists := pointIsOccupied[p.X]; !xExists {
-			pointIsOccupied[p.X] = map[int32]bool{}
-		}
-		pointIsOccupied[p.X][p.Y] = true
-	}
-	for _, snake := range b.Snakes {
-		if snake.EliminatedCause != NotEliminated {
-			continue
-		}
-		for i, p := range snake.Body {
-			if _, xExists := pointIsOccupied[p.X]; !xExists {
-				pointIsOccupied[p.X] = map[int32]bool{}
-			}
-			pointIsOccupied[p.X][p.Y] = true
+// func (r *StandardRuleset) getUnoccupiedPoints(b *BoardState, includePossibleMoves bool) []Coord {
+// 	pointIsOccupied := map[int32]map[int32]bool{}
+// 	for _, p := range b.Food {
+// 		if _, xExists := pointIsOccupied[p.X]; !xExists {
+// 			pointIsOccupied[p.X] = map[int32]bool{}
+// 		}
+// 		pointIsOccupied[p.X][p.Y] = true
+// 	}
+// 	for _, snake := range b.Snakes {
+// 		if snake.EliminatedCause != NotEliminated {
+// 			continue
+// 		}
+// 		for i, p := range snake.Body {
+// 			if _, xExists := pointIsOccupied[p.X]; !xExists {
+// 				pointIsOccupied[p.X] = map[int32]bool{}
+// 			}
+// 			pointIsOccupied[p.X][p.Y] = true
 
-			if i == 0 && !includePossibleMoves {
-				nextMovePoints := []Coord{
-					{X: p.X - 1, Y: p.Y},
-					{X: p.X + 1, Y: p.Y},
-					{X: p.X, Y: p.Y - 1},
-					{X: p.X, Y: p.Y + 1},
-				}
-				for _, nextP := range nextMovePoints {
-					if _, xExists := pointIsOccupied[nextP.X]; !xExists {
-						pointIsOccupied[nextP.X] = map[int32]bool{}
-					}
-					pointIsOccupied[nextP.X][nextP.Y] = true
-				}
-			}
-		}
-	}
+// 			if i == 0 && !includePossibleMoves {
+// 				nextMovePoints := []Coord{
+// 					{X: p.X - 1, Y: p.Y},
+// 					{X: p.X + 1, Y: p.Y},
+// 					{X: p.X, Y: p.Y - 1},
+// 					{X: p.X, Y: p.Y + 1},
+// 				}
+// 				for _, nextP := range nextMovePoints {
+// 					if _, xExists := pointIsOccupied[nextP.X]; !xExists {
+// 						pointIsOccupied[nextP.X] = map[int32]bool{}
+// 					}
+// 					pointIsOccupied[nextP.X][nextP.Y] = true
+// 				}
+// 			}
+// 		}
+// 	}
 
-	unoccupiedPoints := []Coord{}
-	for x := int32(0); x < b.Width; x++ {
-		for y := int32(0); y < b.Height; y++ {
-			if _, xExists := pointIsOccupied[x]; xExists {
-				if isOccupied, yExists := pointIsOccupied[x][y]; yExists {
-					if isOccupied {
-						continue
-					}
-				}
-			}
-			unoccupiedPoints = append(unoccupiedPoints, Coord{X: x, Y: y})
-		}
-	}
-	return unoccupiedPoints
-}
+// 	unoccupiedPoints := []Coord{}
+// 	for x := int32(0); x < b.Width; x++ {
+// 		for y := int32(0); y < b.Height; y++ {
+// 			if _, xExists := pointIsOccupied[x]; xExists {
+// 				if isOccupied, yExists := pointIsOccupied[x][y]; yExists {
+// 					if isOccupied {
+// 						continue
+// 					}
+// 				}
+// 			}
+// 			unoccupiedPoints = append(unoccupiedPoints, Coord{X: x, Y: y})
+// 		}
+// 	}
+// 	return unoccupiedPoints
+// }
 
-func (r *StandardRuleset) getEvenUnoccupiedPoints(b *BoardState) []Coord {
-	// Start by getting unoccupied points
-	unoccupiedPoints := r.getUnoccupiedPoints(b, true)
+// func (r *StandardRuleset) getEvenUnoccupiedPoints(b *BoardState) []Coord {
+// 	// Start by getting unoccupied points
+// 	unoccupiedPoints := r.getUnoccupiedPoints(b, true)
 
-	// Create a new array to hold points that are  even
-	evenUnoccupiedPoints := []Coord{}
+// 	// Create a new array to hold points that are  even
+// 	evenUnoccupiedPoints := []Coord{}
 
-	for _, point := range unoccupiedPoints {
-		if ((point.X + point.Y) % 2) == 0 {
-			evenUnoccupiedPoints = append(evenUnoccupiedPoints, point)
-		}
-	}
-	return evenUnoccupiedPoints
-}
+// 	for _, point := range unoccupiedPoints {
+// 		if ((point.X + point.Y) % 2) == 0 {
+// 			evenUnoccupiedPoints = append(evenUnoccupiedPoints, point)
+// 		}
+// 	}
+// 	return evenUnoccupiedPoints
+// }
 
 // IsGameOver returns whether there is only one snake left.
 func (r *StandardRuleset) IsGameOver(b *BoardState) (bool, error) {

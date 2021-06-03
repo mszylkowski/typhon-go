@@ -50,12 +50,12 @@ func Estimate(snakeID string, state *BoardState) float64 {
 	}
 	heuristics := GetHeuristics(state)
 	snakeHeuristic := heuristics[snakeID]
-	var foodDist int32 = 100
+	foodDist := int32(100)
 	if len(snakeHeuristic.DistToFoods) > 0 {
 		foodDist = int32(snakeHeuristic.DistToFoods[0].Dist)
 	}
 
-	var sumOtherHealths int32 = 0
+	sumOtherHealths := int32(0)
 	for otherSnakeID, heuristicData := range heuristics {
 		if snakeID != otherSnakeID {
 			sumOtherHealths += heuristicData.Health
@@ -72,19 +72,27 @@ func Estimate(snakeID string, state *BoardState) float64 {
 }
 
 // GetBoardChildrenStates returns all the children of a board, which represent states that could happen on the next turn.
-func GetBoardChildrenStates(state *BoardState) []BoardChild {
+// States are ordered first by the move our snake does.
+func GetBoardChildrenStates(state *BoardState, snakeID string) ([]int, []BoardChild) {
 	aliveSnakes := make([]Snake, 0, len(state.Snakes))
+	// Make snake list with our snake first.
+	ourSnake := state.GetSnake(snakeID)
+	if ourSnake.EliminatedCause == NotEliminated {
+		aliveSnakes = append(aliveSnakes, *ourSnake)
+	}
 	for _, snake := range state.Snakes {
-		if snake.EliminatedCause == NotEliminated {
+		if snake.ID != snakeID && snake.EliminatedCause == NotEliminated {
 			aliveSnakes = append(aliveSnakes, snake)
 		}
 	}
 	movesBySnake := make([][]SnakeMove, len(aliveSnakes))
+	moveCounts := make([]int, len(aliveSnakes))
 	boardCollisionMatrix := state.GetBoardCollisionMatrix()
 	productOfMoves := 1
-	cumulativeProducts := make([]int, len(aliveSnakes))
+	cumulativeProducts := make([]int, len(aliveSnakes))  // How many snakes come next
 	// Find out what moves each snake can do
-	for i, snake := range aliveSnakes {
+	for i := len(aliveSnakes) - 1; i >= 0; i-- {
+		snake := aliveSnakes[i]
 		if snake.EliminatedCause != NotEliminated {
 			continue
 		}
@@ -103,6 +111,7 @@ func GetBoardChildrenStates(state *BoardState) []BoardChild {
 			snakeMoves = append(snakeMoves, SnakeMove{ID: snake.ID, Move: MoveUp})
 		}
 		movesBySnake[i] = snakeMoves
+		moveCounts[i] = len(snakeMoves)
 		cumulativeProducts[i] = productOfMoves
 		productOfMoves *= len(snakeMoves)
 	}
@@ -117,7 +126,7 @@ func GetBoardChildrenStates(state *BoardState) []BoardChild {
 		newState, _ := Ruleset.CreateNextBoardState(state, boardStates[count].Moves)
 		boardStates[count].State = *newState
 	}
-	return boardStates
+	return moveCounts, boardStates
 }
 
 // GetMoveBy returns the move last done by a given snake.

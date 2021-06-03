@@ -1,122 +1,99 @@
 {
     "game": {
-        "id": "game-00fe20da-94ad-11ea-bb37",
-        "ruleset": {
-            "name": "standard",
-            "version": "v.1.2.3"
-        },
+        "id": "c135bb39-0e5b-4b56-b1bd-1fe277dcf09a",
         "timeout": 500
     },
-    "turn": 14,
+    "turn": 8,
     "board": {
-        "height": 11,
-        "width": 11,
-        "food": [
+        "Height": 11,
+        "Width": 11,
+        "Food": [
             {
                 "x": 5,
-                "y": 8
+                "y": 5
             },
             {
-                "x": 9,
-                "y": 0
-            },
-            {
-                "x": 2,
-                "y": 6
+                "x": 1,
+                "y": 4
             }
         ],
-        "hazards": [
+        "Snakes": [
             {
-                "x": 3,
-                "y": 2
-            }
-        ],
-        "snakes": [
-            {
-                "id": "orange",
-                "name": "My Snake",
-                "health": 54,
-                "body": [
+                "ID": "gs_3Ttwq3KV9v8kvtQcCBBqCHrR",
+                "Body": [
                     {
-                        "x": 0,
-                        "y": 0
+                        "x": 8,
+                        "y": 2
+                    },
+                    {
+                        "x": 9,
+                        "y": 2
+                    },
+                    {
+                        "x": 9,
+                        "y": 3
+                    },
+                    {
+                        "x": 8,
+                        "y": 3
+                    },
+                    {
+                        "x": 8,
+                        "y": 4
+                    }
+                ],
+                "Health": 99,
+                "EliminatedCause": "",
+                "EliminatedBy": ""
+            },
+            {
+                "ID": "gs_R4KDg9j9SfcDtHypC3DKvM9S",
+                "Body": [
+                    {
+                        "x": 2,
+                        "y": 6
                     },
                     {
                         "x": 1,
-                        "y": 0
+                        "y": 6
                     },
                     {
-                        "x": 2,
-                        "y": 0
+                        "x": 0,
+                        "y": 6
+                    },
+                    {
+                        "x": 0,
+                        "y": 7
                     }
                 ],
-                "latency": "111",
-                "head": {
-                    "x": 0,
-                    "y": 0
-                },
-                "length": 3,
-                "shout": "why are we shouting??",
-                "squad": ""
-            },
-            {
-                "id": "yellow",
-                "name": "Another Snake",
-                "health": 16,
-                "body": [
-                    {
-                        "x": 5,
-                        "y": 4
-                    },
-                    {
-                        "x": 5,
-                        "y": 3
-                    },
-                    {
-                        "x": 6,
-                        "y": 3
-                    },
-                    {
-                        "x": 6,
-                        "y": 2
-                    }
-                ],
-                "latency": "222",
-                "head": {
-                    "x": 5,
-                    "y": 4
-                },
-                "length": 4,
-                "shout": "I'm not really sure...",
-                "squad": ""
+                "Health": 94,
+                "EliminatedCause": "",
+                "EliminatedBy": ""
             }
         ]
     },
     "you": {
-        "id": "orange",
-        "name": "My Snake",
-        "health": 54,
-        "body": [
+        "ID": "gs_R4KDg9j9SfcDtHypC3DKvM9S",
+        "Body": [
             {
-                "x": 0,
-                "y": 0
+                "x": 2,
+                "y": 6
             },
             {
                 "x": 1,
-                "y": 0
+                "y": 6
             },
             {
-                "x": 2,
-                "y": 0
+                "x": 0,
+                "y": 6
+            },
+            {
+                "x": 0,
+                "y": 7
             }
         ],
-        "latency": "111",
-        "head": {
-            "x": 0,
-            "y": 0
-        },
-        "length": 3,
-        "shout": "why are we shouting??",
-        "squad": ""
+        "Health": 94,
+        "EliminatedCause": "",
+        "EliminatedBy": ""
     }
 }

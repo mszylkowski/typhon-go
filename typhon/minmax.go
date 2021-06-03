@@ -9,10 +9,8 @@ import (
 func minMaxStep(board *BoardState, depth int, snakeID string) (string, float64) {
 
 	// Check if dead
-	for _, snake := range board.Snakes {
-		if snake.ID == snakeID && snake.EliminatedCause != NotEliminated {
-			return "dead", float64(-100000 - depth)
-		}
+	if board.GetSnake(snakeID).EliminatedCause != NotEliminated {
+		return "dead", float64(-100000 - depth)
 	}
 
 	if depth == 0 {
@@ -20,9 +18,11 @@ func minMaxStep(board *BoardState, depth int, snakeID string) (string, float64) 
 	}
 	minHeuristics := []float64{math.Inf(1), math.Inf(1), math.Inf(1), math.Inf(1)}
 	hasHeuristics := []bool{false, false, false, false}
-	// Create children and run minmax on them
-	for _, child := range GetBoardChildrenStates(board) {
-		heuristicsIndex := MoveIndex[child.GetMoveBy(snakeID)]
+	// Create children and run minmax with alpha beta on them
+	_, children := GetBoardChildrenStates(board, snakeID)
+	for _, child := range children {
+		ourMove := child.GetMoveBy(snakeID)
+		heuristicsIndex := MoveIndex[ourMove]
 		_, minMaxVal := minMaxStep(&child.State, depth-1, snakeID)
 		if minMaxVal < minHeuristics[heuristicsIndex] {
 			minHeuristics[heuristicsIndex] = minMaxVal
@@ -40,6 +40,11 @@ func minMaxStep(board *BoardState, depth int, snakeID string) (string, float64) 
 	return bestMove, bestMoveHeuristic
 }
 
+func fixedMinMax(board *BoardState, depth int, snakeID string) (string, float64) {
+	fmt.Println("Running minmax with depth", depth, "with", len(board.Snakes), "snakes")
+	return minMaxStep(board, depth, snakeID)
+}
+
 func adaptiveMinMax(board *BoardState, snakeID string) (string, float64) {
 	aliveSnakes := 0
 	for _, snake := range board.Snakes {
@@ -48,19 +53,14 @@ func adaptiveMinMax(board *BoardState, snakeID string) (string, float64) {
 		}
 	}
 	if aliveSnakes == 4 {
-		fmt.Println("Running adaptive MinMax with depth 2")
-		return minMaxStep(board, 2, snakeID)
+		return fixedMinMax(board, 2, snakeID)
 	} else if aliveSnakes == 3 {
-		fmt.Println("Running adaptive MinMax with depth 3")
-		return minMaxStep(board, 3, snakeID)
+		return fixedMinMax(board, 2, snakeID)
 	} else if aliveSnakes == 2 {
-		fmt.Println("Running adaptive MinMax with depth 5")
-		return minMaxStep(board, 5, snakeID)
+		return fixedMinMax(board, 4, snakeID)
 	} else if aliveSnakes == 1 {
-		fmt.Println("Running adaptive MinMax with depth 8")
-		return minMaxStep(board, 8, snakeID)
+		return fixedMinMax(board, 8, snakeID)
 	} else {
-		fmt.Println("Running adaptive MinMax with depth 1")
-		return minMaxStep(board, 1, snakeID)
+		return fixedMinMax(board, 1, snakeID)
 	}
 }
