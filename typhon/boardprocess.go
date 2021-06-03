@@ -45,24 +45,25 @@ func GetHeuristics(state *BoardState) map[string]HeuristicData {
 // Estimate generates an estimate of the BoardState value for a snake; higher is better.
 func Estimate(snakeID string, state *BoardState) float64 {
 	ourSnake := state.GetSnake(snakeID)
-	if ourSnake.EliminatedCause != NotEliminated {
+	sumOtherHealths := int32(0)
+	for _, snake := range state.Snakes {
+		if snakeID != snake.ID && snake.EliminatedCause == NotEliminated {
+			sumOtherHealths += snake.Health
+		}
+	}
+	// Calculate death scenarios (before using heuristics so it's fast)
+	if ourSnake.EliminatedCause != NotEliminated && sumOtherHealths < 0 {
+		return 0
+	} else if ourSnake.EliminatedCause != NotEliminated {
 		return math.Inf(-1)
+	} else if sumOtherHealths < 0 {
+		return math.Inf(1)
 	}
 	heuristics := GetHeuristics(state)
 	snakeHeuristic := heuristics[snakeID]
 	foodDist := int32(100)
 	if len(snakeHeuristic.DistToFoods) > 0 {
 		foodDist = int32(snakeHeuristic.DistToFoods[0].Dist)
-	}
-
-	sumOtherHealths := int32(0)
-	for otherSnakeID, heuristicData := range heuristics {
-		if snakeID != otherSnakeID {
-			sumOtherHealths += heuristicData.Health
-		}
-	}
-	if sumOtherHealths < 0 {
-		return math.Inf(1)
 	}
 	squaresControlled := snakeHeuristic.SquaresControlled
 	if squaresControlled < snakeHeuristic.Length {
@@ -98,16 +99,16 @@ func GetBoardChildrenStates(state *BoardState, snakeID string) ([]int, []BoardCh
 		}
 		snakeMoves := make([]SnakeMove, 0, 4)
 		head := snake.Body[0]
-		if boardCollisionMatrix.IsEmpty(Coord{X: head.X - 1, Y: head.Y}) {
+		if boardCollisionMatrix.CanBeEmpty(Coord{X: head.X - 1, Y: head.Y}) {
 			snakeMoves = append(snakeMoves, SnakeMove{ID: snake.ID, Move: MoveLeft})
 		}
-		if boardCollisionMatrix.IsEmpty(Coord{X: head.X + 1, Y: head.Y}) {
+		if boardCollisionMatrix.CanBeEmpty(Coord{X: head.X + 1, Y: head.Y}) {
 			snakeMoves = append(snakeMoves, SnakeMove{ID: snake.ID, Move: MoveRight})
 		}
-		if boardCollisionMatrix.IsEmpty(Coord{X: head.X, Y: head.Y - 1}) {
+		if boardCollisionMatrix.CanBeEmpty(Coord{X: head.X, Y: head.Y - 1}) {
 			snakeMoves = append(snakeMoves, SnakeMove{ID: snake.ID, Move: MoveDown})
 		}
-		if boardCollisionMatrix.IsEmpty(Coord{X: head.X, Y: head.Y + 1}) || len(snakeMoves) == 0 {
+		if boardCollisionMatrix.CanBeEmpty(Coord{X: head.X, Y: head.Y + 1}) || len(snakeMoves) == 0 {
 			snakeMoves = append(snakeMoves, SnakeMove{ID: snake.ID, Move: MoveUp})
 		}
 		movesBySnake[i] = snakeMoves

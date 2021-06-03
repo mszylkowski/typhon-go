@@ -18,8 +18,8 @@ var (
 )
 
 // Simulate runs the simulation for a secific file containing a MoveRequest JSON.
-func Simulate() {
-	moveRequest := readMoveRequest("requests/dead.json")
+func Simulate(fileName string) {
+	moveRequest := readMoveRequest("requests/" +  fileName)
 	moveRequest.Board.PrintMap(true)
 	start := time.Now()
 	count := 0

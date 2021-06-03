@@ -1,0 +1,81 @@
+{
+    "game": {
+        "id": "game-00fe20da-94ad-11ea-bb37",
+        "ruleset": {
+            "name": "standard",
+            "version": "v.1.2.3"
+        },
+        "timeout": 500
+    },
+    "turn": 14,
+    "board": {
+        "height": 11,
+        "width": 11,
+        "food": [
+            {
+                "x": 5,
+                "y": 8
+            },
+            {
+                "x": 9,
+                "y": 0
+            },
+            {
+                "x": 2,
+                "y": 6
+            }
+        ],
+        "snakes": [
+            {
+                "id": "orange",
+                "name": "My Snake",
+                "health": 54,
+                "body": [
+                    {
+                        "x": 5,
+                        "y": 5
+                    },
+                    {
+                        "x": 5,
+                        "y": 6
+                    },
+                    {
+                        "x": 6,
+                        "y": 6
+                    },
+                    {
+                        "x": 6,
+                        "y": 5
+                    },
+                    {
+                        "x": 6,
+                        "y": 4
+                    },
+                    {
+                        "x": 5,
+                        "y": 4
+                    },
+                    {
+                        "x": 4,
+                        "y": 4
+                    },
+                    {
+                        "x": 4,
+                        "y": 5
+                    }
+                ],
+                "latency": "111",
+                "head": {
+                    "x": 5,
+                    "y": 5
+                },
+                "length": 8,
+                "shout": "why are we shouting??",
+                "squad": ""
+            }
+        ]
+    },
+    "you": {
+        "id": "orange"
+    }
+}
