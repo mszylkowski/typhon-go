@@ -9,6 +9,8 @@ import (
 	"time"
 )
 
+var printPretty = false
+
 func config(w http.ResponseWriter, r *http.Request) {
 	println("GET /")
 	w.Header().Add("Content-Type", "application/json")
@@ -34,7 +36,9 @@ func move(w http.ResponseWriter, r *http.Request) {
 	shout := "There was some error..."
 	moveRequest, err := GenerateMoveRequest(r.Body)
 	startTime := time.Now()
-	moveRequest.Board.PrintMap(true)
+	if printPretty {
+		moveRequest.Board.PrintMap(true)
+	}
 	if err == nil {
 		snakeID := moveRequest.You.ID
 		bestMove, heuristic := adaptiveAlphaBeta(&moveRequest.Board, snakeID)
@@ -44,9 +48,11 @@ func move(w http.ResponseWriter, r *http.Request) {
 		fmt.Printf("Error: %s", err.Error())
 	}
 
-	byteValue, _ := json.Marshal(moveRequest)
 	fmt.Printf("%s {Move: %s, Shout: %s} in %s\n", moveRequest.You.ID, move, shout, time.Since(startTime))
-	fmt.Printf("JSON: %s\n", byteValue)
+	if printPretty {
+		byteValue, _ := json.Marshal(moveRequest)
+		fmt.Printf("JSON: %s\n", byteValue)
+	}
 	json.NewEncoder(w).Encode(PlayerResponse{
 		Move:  move,
 		Shout: shout},
@@ -73,7 +79,8 @@ func end(w http.ResponseWriter, r *http.Request) {
 }
 
 // Serve creates the server on port 8080.
-func Serve() {
+func Serve(pretty bool) {
+	printPretty = pretty
 	http.HandleFunc("/", config)
 	http.HandleFunc("/start", start)
 	http.HandleFunc("/move", move)

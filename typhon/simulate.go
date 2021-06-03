@@ -19,7 +19,7 @@ var (
 
 // Simulate runs the simulation for a secific file containing a MoveRequest JSON.
 func Simulate() {
-	moveRequest := readMoveRequest("requests/2.json")
+	moveRequest := readMoveRequest("requests/dead.json")
 	moveRequest.Board.PrintMap(true)
 	start := time.Now()
 	count := 0
@@ -35,6 +35,23 @@ func Simulate() {
 		fmt.Println("Best move:", move, "with estimate", heuristic)
 	}
 	fmt.Printf("Simulated minmax %d times, took %s (%s each)\n", count, time.Since(start), time.Duration(int(time.Since(start))/count))
+}
+
+// SimulateAll runs the simulation for all files containing a MoveRequest JSON.
+func SimulateAll() {
+	files, err := ioutil.ReadDir("requests")
+	if err != nil {
+		return
+	}
+	for _, file := range files {
+		fmt.Println("\nFile:", file.Name())
+		moveRequest := readMoveRequest("requests/" + file.Name())
+		moveRequest.Board.PrintMap(true)
+		start := time.Now()
+		move, heuristic := adaptiveAlphaBeta(&moveRequest.Board, moveRequest.You.ID)
+		fmt.Println("Best move:", move, "with estimate", heuristic)
+		fmt.Printf("Simulated alphabeta, took %s\n", time.Since(start))
+	}
 }
 
 func readMoveRequest(filePath string) MoveRequest {

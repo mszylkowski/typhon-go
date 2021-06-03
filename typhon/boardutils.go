@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"fmt"
+	"sort"
 )
 
 const (
@@ -54,23 +55,31 @@ func (state *BoardState) PrintMap(pretty bool) {
 	print(o.String())
 }
 
+const (
+	voronoiEmpty int32 = 0
+	voronoiTail  int32 = -1
+	voronoiBody  int32 = -2
+)
+
 // BoardCollisionMatrix is generated from a BoardState and contains a matrix of where the snake bodies are.
 type BoardCollisionMatrix struct {
-	Matrix []bool
+	Matrix []int32
 	Width  int32
 	Height int32
 }
 
 // GetBoardCollisionMatrix generates the collision matrix for a BoardState.
 func (state *BoardState) GetBoardCollisionMatrix() BoardCollisionMatrix {
-	matrix := make([]bool, state.Height*state.Width)
+	matrix := make([]int32, state.Height*state.Width)
 	for _, snake := range state.Snakes {
 		if snake.EliminatedCause != NotEliminated {
 			continue
 		}
+		tail := snake.Body[len(snake.Body) - 1]
 		for _, bodyPart := range snake.Body {
-			matrix[bodyPart.X+bodyPart.Y*state.Width] = true
+			matrix[bodyPart.X+bodyPart.Y*state.Width] = voronoiBody
 		}
+		matrix[tail.X+tail.Y*state.Width] = voronoiTail
 	}
 	return BoardCollisionMatrix{Matrix: matrix, Width: state.Width, Height: state.Height}
 }
@@ -80,14 +89,16 @@ func (collisionMatrix *BoardCollisionMatrix) IsEmpty(coord Coord) bool {
 	if coord.X < 0 || coord.X >= collisionMatrix.Width || coord.Y < 0 || coord.Y >= collisionMatrix.Height {
 		return false
 	}
-	return !collisionMatrix.Matrix[coord.X+coord.Y*collisionMatrix.Width]
+	return collisionMatrix.Matrix[coord.X+coord.Y*collisionMatrix.Width] == voronoiEmpty
 }
 
-const (
-	voronoiEmpty int32 = 0
-	voronoiTail  int32 = -1
-	voronoiBody  int32 = -2
-)
+// CanBeEmpty checks if a Coord is occupied with a body part, not a tail (which can move)
+func (collisionMatrix *BoardCollisionMatrix) CanBeEmpty(coord Coord) bool {
+	if coord.X < 0 || coord.X >= collisionMatrix.Width || coord.Y < 0 || coord.Y >= collisionMatrix.Height {
+		return false
+	}
+	return collisionMatrix.Matrix[coord.X+coord.Y*collisionMatrix.Width] >= voronoiTail
+}
 
 // BoardVoronoiMatrix contains the control matrix (who controls what square), turn matrix (how many turns it would take to get to a square), and how many squares are controlled by each snake.
 type BoardVoronoiMatrix struct {
@@ -112,11 +123,13 @@ func (state *BoardState) GetBoardVoronoiMatrix() BoardVoronoiMatrix {
 			for _, bodyPart := range snake.Body {
 				matrix[bodyPart.X+bodyPart.Y*state.Width] = voronoiBody
 			}
-			matrix[snake.Body[len(snake.Body)-1].X+snake.Body[len(snake.Body)-1].Y*state.Width] = voronoiTail
+			tail := snake.Body[len(snake.Body)-1]
+			matrix[tail.X+tail.Y*state.Width] = voronoiTail
 			snakes = append(snakes, snake)
-			tailLengths[snake.Body[len(snake.Body)-1]] = int32(len(snake.Body) - 1)
+			tailLengths[tail] = int32(len(snake.Body) - 1)
 		}
 	}
+	sort.Slice(snakes, func(i, j int) bool {return len(snakes[i].Body) < len(snakes[j].Body)})
 
 	// Run flood fill, with the head as turn=1
 	openSets := make([]map[Coord]bool, len(snakes))

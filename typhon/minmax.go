@@ -7,7 +7,6 @@ import (
 
 // Returns the best move with the estimate
 func minMaxStep(board *BoardState, depth int, snakeID string) (string, float64) {
-
 	// Check if dead
 	if board.GetSnake(snakeID).EliminatedCause != NotEliminated {
 		return "dead", float64(-100000 - depth)

@@ -21,6 +21,7 @@ func alphaBetaStep(board *BoardState, depth int, snakeID string, alpha float64, 
 	skipMove := []bool{false, false, false, false}
 	// Create children and run minmax with alpha beta on them
 	moveCounts, children := GetBoardChildrenStates(board, snakeID)
+	ourMoveRepetitions := len(children) / moveCounts[0]  // How many times we evaluate each of our moves
 	for childIndex, child := range children {
 		ourMove := child.GetMoveBy(snakeID)
 		moveIndex := MoveIndex[ourMove]
@@ -40,7 +41,7 @@ func alphaBetaStep(board *BoardState, depth int, snakeID string, alpha float64, 
 			minHeuristics[moveIndex] = minMaxVal
 		}
 		// If last child of this move, update alpha if found a larger alpha.
-		if childIndex % moveCounts[0] == moveCounts[0] - 1 && alpha < minHeuristics[moveIndex] {
+		if childIndex % ourMoveRepetitions == ourMoveRepetitions - 1 && alpha < minHeuristics[moveIndex] {
 			alpha = minHeuristics[moveIndex]
 		}
 		hasHeuristics[moveIndex] = true
@@ -69,7 +70,7 @@ func adaptiveAlphaBeta(board *BoardState, snakeID string) (string, float64) {
 		}
 	}
 	if aliveSnakes == 4 {
-		return fixedAlphaBeta(board, 3, snakeID)
+		return fixedAlphaBeta(board, 2, snakeID)
 	} else if aliveSnakes == 3 {
 		return fixedAlphaBeta(board, 3, snakeID)
 	} else if aliveSnakes == 2 {
