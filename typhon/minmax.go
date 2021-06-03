@@ -16,10 +16,7 @@ func minMaxStep(board *BoardState, depth int, snakeID string) (string, float64) 
 	}
 
 	if depth == 0 {
-		// println()
-		// board.PrintMap(true)
-		// fmt.Println(getHeuristics(board), estimate(snakeID, getHeuristics(board)))
-		return "", Estimate(snakeID, GetHeuristics(board))
+		return "", Estimate(snakeID, board)
 	}
 	minHeuristics := []float64{math.Inf(1), math.Inf(1), math.Inf(1), math.Inf(1)}
 	hasHeuristics := []bool{false, false, false, false}

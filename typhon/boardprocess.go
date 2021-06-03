@@ -43,11 +43,13 @@ func GetHeuristics(state *BoardState) map[string]HeuristicData {
 }
 
 // Estimate generates an estimate of the BoardState value for a snake; higher is better.
-func Estimate(snakeID string, heuristics map[string]HeuristicData) float64 {
-	snakeHeuristic := heuristics[snakeID]
-	if snakeHeuristic.Health < 0 {
+func Estimate(snakeID string, state *BoardState) float64 {
+	ourSnake := state.GetSnake(snakeID)
+	if ourSnake.EliminatedCause != NotEliminated {
 		return math.Inf(-1)
 	}
+	heuristics := GetHeuristics(state)
+	snakeHeuristic := heuristics[snakeID]
 	var foodDist int32 = 100
 	if len(snakeHeuristic.DistToFoods) > 0 {
 		foodDist = int32(snakeHeuristic.DistToFoods[0].Dist)

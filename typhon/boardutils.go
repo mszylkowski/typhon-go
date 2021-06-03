@@ -176,3 +176,12 @@ func (state *BoardState) GetBoardVoronoiMatrix() BoardVoronoiMatrix {
 	}
 	return BoardVoronoiMatrix{Matrix: matrix, TurnMatrix: turnMatrix, Width: state.Width, Height: state.Height, ClosedSetSizes: closedSetSizes}
 }
+
+func (state *BoardState) GetSnake(ID string) *Snake {
+	for _, snake := range state.Snakes {
+		if snake.ID == ID {
+			return &snake
+		}
+	}
+	return nil
+}

@@ -19,14 +19,16 @@ var (
 
 // Simulate runs the simulation for a secific file containing a MoveRequest JSON.
 func Simulate() {
-	minMaxDepth := -1
 	moveRequest := readMoveRequest("requests/4.json")
 	moveRequest.Board.PrintMap(true)
 	start := time.Now()
-	move, heuristic := adaptiveMinMax(&moveRequest.Board, moveRequest.You.ID)
-	fmt.Println("Best move:", move, "with estimate", heuristic)
+	count := 0
+	for ; count < 10; count++ {
+		adaptiveMinMax(&moveRequest.Board, moveRequest.You.ID)
+		// fmt.Println("Best move:", move, "with estimate", heuristic)
+	}
 	elapsed := time.Since(start)
-	fmt.Printf("MinMax ran for depth %d, took %s\n", minMaxDepth, elapsed)
+	fmt.Printf("Simulated %d times, took %s (%s each)\n", count, elapsed, time.Duration(int(elapsed)/count))
 }
 
 func readMoveRequest(filePath string) MoveRequest {
