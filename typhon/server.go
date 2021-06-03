@@ -7,14 +7,13 @@ import (
 	"io/ioutil"
 	"net/http"
 	"time"
-	"typhon/battlesnake"
 )
 
 func config(w http.ResponseWriter, r *http.Request) {
 	println("GET /")
 	w.Header().Add("Content-Type", "application/json")
 
-	json.NewEncoder(w).Encode(battlesnake.PingResponse{
+	json.NewEncoder(w).Encode(PingResponse{
 		APIVersion: "1",
 		Author:     "typhon",
 		Color:      "#0b85e4",
@@ -31,7 +30,7 @@ func start(w http.ResponseWriter, r *http.Request) {
 func move(w http.ResponseWriter, r *http.Request) {
 	println("POST /move")
 	w.Header().Add("Content-Type", "application/json")
-	move := battlesnake.MoveUp
+	move := MoveUp
 	shout := "There was some error..."
 	moveRequest, err := GenerateMoveRequest(r.Body)
 	startTime := time.Now()
@@ -45,21 +44,22 @@ func move(w http.ResponseWriter, r *http.Request) {
 		fmt.Printf("Error: %s", err.Error())
 	}
 	fmt.Printf("%s {Move: %s, Shout: %s in %s\n", moveRequest.You.ID, move, shout, time.Since(startTime))
-	json.NewEncoder(w).Encode(battlesnake.PlayerResponse{
+	json.NewEncoder(w).Encode(PlayerResponse{
 		Move:  move,
 		Shout: shout},
 	)
 }
 
-func GenerateMoveRequest(r io.Reader) (battlesnake.MoveRequest, error) {
+// GenerateMoveRequest creates a MoveRequest object from a reader (eg: file, network request, etc).
+func GenerateMoveRequest(r io.Reader) (MoveRequest, error) {
 	byteValue, err := ioutil.ReadAll(r)
 	if err != nil {
-		return battlesnake.MoveRequest{}, err
+		return MoveRequest{}, err
 	}
-	var moveRequest battlesnake.MoveRequest
+	var moveRequest MoveRequest
 	err = json.Unmarshal(byteValue, &moveRequest)
 	if err != nil {
-		return battlesnake.MoveRequest{}, err
+		return MoveRequest{}, err
 	}
 	return moveRequest, nil
 }
@@ -69,7 +69,8 @@ func end(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprint(w, "ok")
 }
 
-func serve() {
+// Serve creates the server on port 8080.
+func Serve() {
 	http.HandleFunc("/", config)
 	http.HandleFunc("/start", start)
 	http.HandleFunc("/move", move)

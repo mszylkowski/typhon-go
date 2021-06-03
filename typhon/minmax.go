@@ -3,16 +3,14 @@ package main
 import (
 	"fmt"
 	"math"
-	"typhon/battlesnake"
 )
 
 // Returns the best move with the estimate
-func minMaxStep(board *battlesnake.BoardState, depth int, snakeID string) (string, float64) {
-	minMaxCount += 1
+func minMaxStep(board *BoardState, depth int, snakeID string) (string, float64) {
 
 	// Check if dead
 	for _, snake := range board.Snakes {
-		if snake.ID == snakeID && snake.EliminatedCause != battlesnake.NotEliminated {
+		if snake.ID == snakeID && snake.EliminatedCause != NotEliminated {
 			return "dead", float64(-100000 - depth)
 		}
 	}
@@ -21,13 +19,13 @@ func minMaxStep(board *battlesnake.BoardState, depth int, snakeID string) (strin
 		// println()
 		// board.PrintMap(true)
 		// fmt.Println(getHeuristics(board), estimate(snakeID, getHeuristics(board)))
-		return "", estimate(snakeID, getHeuristics(board))
+		return "", Estimate(snakeID, GetHeuristics(board))
 	}
 	minHeuristics := []float64{math.Inf(1), math.Inf(1), math.Inf(1), math.Inf(1)}
 	hasHeuristics := []bool{false, false, false, false}
 	// Create children and run minmax on them
 	for _, child := range GetBoardChildrenStates(board) {
-		heuristicsIndex := moveIndex[child.GetMoveBy(snakeID)]
+		heuristicsIndex := MoveIndex[child.GetMoveBy(snakeID)]
 		_, minMaxVal := minMaxStep(&child.State, depth-1, snakeID)
 		if minMaxVal < minHeuristics[heuristicsIndex] {
 			minHeuristics[heuristicsIndex] = minMaxVal
@@ -37,7 +35,7 @@ func minMaxStep(board *battlesnake.BoardState, depth int, snakeID string) (strin
 
 	// Find what move has max min estimation
 	bestMove, bestMoveHeuristic := "", math.Inf(-1)
-	for i, move := range allMoves {
+	for i, move := range AllMoves {
 		if hasHeuristics[i] && bestMoveHeuristic < minHeuristics[i] {
 			bestMove, bestMoveHeuristic = move, minHeuristics[i]
 		}
@@ -45,10 +43,10 @@ func minMaxStep(board *battlesnake.BoardState, depth int, snakeID string) (strin
 	return bestMove, bestMoveHeuristic
 }
 
-func adaptiveMinMax(board *battlesnake.BoardState, snakeID string) (string, float64) {
+func adaptiveMinMax(board *BoardState, snakeID string) (string, float64) {
 	aliveSnakes := 0
 	for _, snake := range board.Snakes {
-		if snake.EliminatedCause == battlesnake.NotEliminated {
+		if snake.EliminatedCause == NotEliminated {
 			aliveSnakes++
 		}
 	}

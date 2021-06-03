@@ -1,10 +1,10 @@
 package main
 
-import (
+iimport (
 	"math"
-	"typhon/battlesnake"
 )
 
+// HeuristicData contains the heuristics for a snake with respects to the BoardState.
 type HeuristicData struct {
 	DistToFoods       []CoordDistance
 	SquaresControlled int32
@@ -12,23 +12,26 @@ type HeuristicData struct {
 	Length            int32
 }
 
+// CoordDistance is a pair of a coordinate and distance (could be Manhattan distance or pathfinding).
 type CoordDistance struct {
-	Coord battlesnake.Coord
+	Coord Coord
 	Dist  int32
 }
 
+// BoardChild contains the new BoardState and SnakeMoves for a child.
 type BoardChild struct {
-	State battlesnake.BoardState
-	Moves []battlesnake.SnakeMove
+	State BoardState
+	Moves []SnakeMove
 }
 
-func getHeuristics(state *battlesnake.BoardState) map[string]HeuristicData {
+// GetHeuristics calculates the heuristics for a BoardState and returns the scores for all snakes.
+func GetHeuristics(state *BoardState) map[string]HeuristicData {
 	snakes := state.Snakes
 	heuristics := make(map[string]HeuristicData, len(snakes))
 	boardVoronoi := state.GetBoardVoronoiMatrix()
 	for _, snake := range snakes {
 		heuristic := HeuristicData{Health: snake.Health, Length: int32(len(snake.Body))}
-		if snake.EliminatedCause != battlesnake.NotEliminated {
+		if snake.EliminatedCause != NotEliminated {
 			heuristic.Health = -1
 		} else {
 			heuristic.SquaresControlled = boardVoronoi.ClosedSetSizes[snake.ID]
@@ -39,7 +42,8 @@ func getHeuristics(state *battlesnake.BoardState) map[string]HeuristicData {
 	return heuristics
 }
 
-func estimate(snakeID string, heuristics map[string]HeuristicData) float64 {
+// Estimate generates an estimate of the BoardState value for a snake; higher is better.
+func Estimate(snakeID string, heuristics map[string]HeuristicData) float64 {
 	snakeHeuristic := heuristics[snakeID]
 	if snakeHeuristic.Health < 0 {
 		return math.Inf(-1)
@@ -65,35 +69,36 @@ func estimate(snakeID string, heuristics map[string]HeuristicData) float64 {
 	return float64(snakeHeuristic.Health - foodDist*2 + snakeHeuristic.Length*100 + snakeHeuristic.SquaresControlled - sumOtherHealths)
 }
 
-func GetBoardChildrenStates(state *battlesnake.BoardState) []BoardChild {
-	aliveSnakes := make([]battlesnake.Snake, 0, len(state.Snakes))
+// GetBoardChildrenStates returns all the children of a board, which represent states that could happen on the next turn.
+func GetBoardChildrenStates(state *BoardState) []BoardChild {
+	aliveSnakes := make([]Snake, 0, len(state.Snakes))
 	for _, snake := range state.Snakes {
-		if snake.EliminatedCause == battlesnake.NotEliminated {
+		if snake.EliminatedCause == NotEliminated {
 			aliveSnakes = append(aliveSnakes, snake)
 		}
 	}
-	movesBySnake := make([][]battlesnake.SnakeMove, len(aliveSnakes))
+	movesBySnake := make([][]SnakeMove, len(aliveSnakes))
 	boardCollisionMatrix := state.GetBoardCollisionMatrix()
 	productOfMoves := 1
 	cumulativeProducts := make([]int, len(aliveSnakes))
 	// Find out what moves each snake can do
 	for i, snake := range aliveSnakes {
-		if snake.EliminatedCause != battlesnake.NotEliminated {
+		if snake.EliminatedCause != NotEliminated {
 			continue
 		}
-		snakeMoves := make([]battlesnake.SnakeMove, 0, 4)
+		snakeMoves := make([]SnakeMove, 0, 4)
 		head := snake.Body[0]
-		if boardCollisionMatrix.IsEmpty(battlesnake.Coord{X: head.X - 1, Y: head.Y}) {
-			snakeMoves = append(snakeMoves, battlesnake.SnakeMove{ID: snake.ID, Move: battlesnake.MoveLeft})
+		if boardCollisionMatrix.IsEmpty(Coord{X: head.X - 1, Y: head.Y}) {
+			snakeMoves = append(snakeMoves, SnakeMove{ID: snake.ID, Move: MoveLeft})
 		}
-		if boardCollisionMatrix.IsEmpty(battlesnake.Coord{X: head.X + 1, Y: head.Y}) {
-			snakeMoves = append(snakeMoves, battlesnake.SnakeMove{ID: snake.ID, Move: battlesnake.MoveRight})
+		if boardCollisionMatrix.IsEmpty(Coord{X: head.X + 1, Y: head.Y}) {
+			snakeMoves = append(snakeMoves, SnakeMove{ID: snake.ID, Move: MoveRight})
 		}
-		if boardCollisionMatrix.IsEmpty(battlesnake.Coord{X: head.X, Y: head.Y - 1}) {
-			snakeMoves = append(snakeMoves, battlesnake.SnakeMove{ID: snake.ID, Move: battlesnake.MoveDown})
+		if boardCollisionMatrix.IsEmpty(Coord{X: head.X, Y: head.Y - 1}) {
+			snakeMoves = append(snakeMoves, SnakeMove{ID: snake.ID, Move: MoveDown})
 		}
-		if boardCollisionMatrix.IsEmpty(battlesnake.Coord{X: head.X, Y: head.Y + 1}) || len(snakeMoves) == 0 {
-			snakeMoves = append(snakeMoves, battlesnake.SnakeMove{ID: snake.ID, Move: battlesnake.MoveUp})
+		if boardCollisionMatrix.IsEmpty(Coord{X: head.X, Y: head.Y + 1}) || len(snakeMoves) == 0 {
+			snakeMoves = append(snakeMoves, SnakeMove{ID: snake.ID, Move: MoveUp})
 		}
 		movesBySnake[i] = snakeMoves
 		cumulativeProducts[i] = productOfMoves
@@ -103,21 +108,22 @@ func GetBoardChildrenStates(state *battlesnake.BoardState) []BoardChild {
 	// Combine moves that snakes can do to generate list of boards
 	boardStates := make([]BoardChild, productOfMoves)
 	for count := 0; count < productOfMoves; count++ {
-		boardStates[count].Moves = make([]battlesnake.SnakeMove, len(state.Snakes))
+		boardStates[count].Moves = make([]SnakeMove, len(state.Snakes))
 		for j, snakeMoves := range movesBySnake {
 			boardStates[count].Moves[j] = snakeMoves[(count/cumulativeProducts[j])%len(snakeMoves)]
 		}
-		newState, _ := ruleset.CreateNextBoardState(state, boardStates[count].Moves)
+		newState, _ := Ruleset.CreateNextBoardState(state, boardStates[count].Moves)
 		boardStates[count].State = *newState
 	}
 	return boardStates
 }
 
+// GetMoveBy returns the move last done by a given snake.
 func (child *BoardChild) GetMoveBy(snakeID string) string {
 	for _, snakeMove := range child.Moves {
 		if snakeMove.ID == snakeID {
 			return snakeMove.Move
 		}
 	}
-	return battlesnake.MoveUp
+	return MoveUp
 }

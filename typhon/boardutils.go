@@ -1,4 +1,4 @@
-package battlesnake
+package main
 
 import (
 	"bytes"
@@ -12,7 +12,7 @@ const (
 	emojiBody  = '🟧'
 )
 
-// Prints the BoardState, Foods and Snakes. pretty=true uses emojis (nicer), pretty=false uses ascii (faster)
+// PrintMap prints the BoardState, Foods and Snakes. pretty=true uses emojis (nicer), pretty=false uses ascii (faster)
 func (state *BoardState) PrintMap(pretty bool) {
 	chars := []int{'_', 'O', 'A', 'a'}
 	if pretty {
@@ -54,12 +54,14 @@ func (state *BoardState) PrintMap(pretty bool) {
 	print(o.String())
 }
 
+// BoardCollisionMatrix is generated from a BoardState and contains a matrix of where the snake bodies are.
 type BoardCollisionMatrix struct {
 	Matrix []bool
 	Width  int32
 	Height int32
 }
 
+// GetBoardCollisionMatrix generates the collision matrix for a BoardState.
 func (state *BoardState) GetBoardCollisionMatrix() BoardCollisionMatrix {
 	matrix := make([]bool, state.Height*state.Width)
 	for _, snake := range state.Snakes {
@@ -73,6 +75,7 @@ func (state *BoardState) GetBoardCollisionMatrix() BoardCollisionMatrix {
 	return BoardCollisionMatrix{Matrix: matrix, Width: state.Width, Height: state.Height}
 }
 
+// IsEmpty checks if a Coord is occupied or not on the collision matrix. If the Coord is outside, returns false.
 func (collisionMatrix *BoardCollisionMatrix) IsEmpty(coord Coord) bool {
 	if coord.X < 0 || coord.X >= collisionMatrix.Width || coord.Y < 0 || coord.Y >= collisionMatrix.Height {
 		return false
@@ -81,11 +84,12 @@ func (collisionMatrix *BoardCollisionMatrix) IsEmpty(coord Coord) bool {
 }
 
 const (
-	VORONOI_EMPTY int32 = 0
-	VORONOI_TAIL  int32 = -1
-	VORONOI_BODY  int32 = -2
+	voronoiEmpty int32 = 0
+	voronoiTail  int32 = -1
+	voronoiBody  int32 = -2
 )
 
+// BoardVoronoiMatrix contains the control matrix (who controls what square), turn matrix (how many turns it would take to get to a square), and how many squares are controlled by each snake.
 type BoardVoronoiMatrix struct {
 	Matrix         []int32
 	TurnMatrix     []int32
@@ -94,6 +98,7 @@ type BoardVoronoiMatrix struct {
 	ClosedSetSizes map[string]int32
 }
 
+// GetBoardVoronoiMatrix calculates the control matrix and turn matrix for the BoardState, and can be short-circuited for speed.
 func (state *BoardState) GetBoardVoronoiMatrix() BoardVoronoiMatrix {
 	matrix := make([]int32, state.Height*state.Width)
 	turnMatrix := make([]int32, state.Height*state.Width) // Turn = DistanceFromHead
@@ -103,9 +108,9 @@ func (state *BoardState) GetBoardVoronoiMatrix() BoardVoronoiMatrix {
 	for _, snake := range state.Snakes {
 		if snake.EliminatedCause == NotEliminated {
 			for _, bodyPart := range snake.Body {
-				matrix[bodyPart.X+bodyPart.Y*state.Width] = VORONOI_BODY
+				matrix[bodyPart.X+bodyPart.Y*state.Width] = voronoiBody
 			}
-			matrix[snake.Body[len(snake.Body)-1].X+snake.Body[len(snake.Body)-1].Y*state.Width] = VORONOI_TAIL
+			matrix[snake.Body[len(snake.Body)-1].X+snake.Body[len(snake.Body)-1].Y*state.Width] = voronoiTail
 			snakes = append(snakes, snake)
 		}
 	}
@@ -161,19 +166,6 @@ func (state *BoardState) GetBoardVoronoiMatrix() BoardVoronoiMatrix {
 			sizeOfAllOpenSets += len(newOpenSet)
 			openSets[i] = newOpenSet
 		}
-		// Uncomment belowto print steps
-
-		// for y := int32(state.Height - 1); y >= 0; y-- {
-		// 	for x := int32(0); x < state.Width; x++ {
-		// 		fmt.Printf("%3d,", turnMatrix[x+y*state.Width])
-		// 	}
-		// 	fmt.Printf("  |  ")
-		// 	for x := int32(0); x < state.Width; x++ {
-		// 		fmt.Printf("%3d,", matrix[x+y*state.Width])
-		// 	}
-		// 	fmt.Printf("\n")
-		// }
-		// fmt.Printf("\n")
 		if sizeOfAllOpenSets == 0 {
 			break
 		}

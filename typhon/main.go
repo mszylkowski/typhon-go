@@ -1,12 +1,14 @@
 package main
 
-import "os"
+import (
+	"os"
+)
 
 func main() {
 	args := os.Args
 	if len(args) > 1 && args[1] == "simulate" {
-		simulate()
+		Simulate()
 	} else {
-		serve()
+		Serve()
 	}
 }

@@ -1,7 +1,10 @@
-package battlesnake
+package main
+
+import "errors"
 
 // API structs
 
+// Battlesnake represents the battlesnake metadata.
 type Battlesnake struct {
 	URL       string
 	Name      string
@@ -12,13 +15,15 @@ type Battlesnake struct {
 	Character rune
 }
 
+// Coord represents a point in the board, with X and Y values.
 type Coord struct {
 	X int32 `json:"x"`
 	Y int32 `json:"y"`
 }
 
+// SnakeResponse represents a snake in a /move request.
 type SnakeResponse struct {
-	Id      string  `json:"id"`
+	ID      string  `json:"id"`
 	Name    string  `json:"name"`
 	Health  int32   `json:"health"`
 	Body    []Coord `json:"body"`
@@ -29,6 +34,7 @@ type SnakeResponse struct {
 	Squad   string  `json:"squad"`
 }
 
+// BoardResponse represents the board in a /move request.
 type BoardResponse struct {
 	Height  int32           `json:"height"`
 	Width   int32           `json:"width"`
@@ -37,11 +43,13 @@ type BoardResponse struct {
 	Snakes  []SnakeResponse `json:"snakes"`
 }
 
+// GameResponse represents the game in a /move request.
 type GameResponse struct {
-	Id      string `json:"id"`
+	ID      string `json:"id"`
 	Timeout int32  `json:"timeout"`
 }
 
+// ResponsePayload represents the entire /move request.
 type ResponsePayload struct {
 	Game  GameResponse  `json:"game"`
 	Turn  int32         `json:"turn"`
@@ -49,7 +57,7 @@ type ResponsePayload struct {
 	You   SnakeResponse `json:"you"`
 }
 
-// mszylkowski: MoveRequest is like ResponsePayload but with BoardState and Snake to use
+// MoveRequest is like ResponsePayload but with BoardState and Snake that can be used.
 type MoveRequest struct {
 	Game  GameResponse `json:"game"`
 	Turn  int32        `json:"turn"`
@@ -57,11 +65,13 @@ type MoveRequest struct {
 	You   Snake        `json:"you"`
 }
 
+// PlayerResponse is the response to /move
 type PlayerResponse struct {
 	Move  string `json:"move"`
 	Shout string `json:"shout"`
 }
 
+// PingResponse is the response to the / request that specifies the snake metadata.
 type PingResponse struct {
 	APIVersion string `json:"apiversion"`
 	Author     string `json:"author"`
@@ -71,8 +81,7 @@ type PingResponse struct {
 	Version    string `json:"version"`
 }
 
-// Board State structs
-
+// Board State constants
 const (
 	MoveUp    = "up"
 	MoveDown  = "down"
@@ -92,14 +101,18 @@ const (
 	EliminatedByOutOfHealth         = "out-of-health"
 	EliminatedByHeadToHeadCollision = "head-collision"
 	EliminatedByOutOfBounds         = "wall-collision"
-
-	ErrorTooManySnakes   = RulesetError("too many snakes for fixed start positions")
-	ErrorNoRoomForSnake  = RulesetError("not enough space to place snake")
-	ErrorNoRoomForFood   = RulesetError("not enough space to place food")
-	ErrorNoMoveFound     = RulesetError("move not provided for snake")
-	ErrorZeroLengthSnake = RulesetError("snake is length zero")
 )
 
+// Possible errors thrown by CreateNextBoardState.
+var (
+	ErrorTooManySnakes   = errors.New("too many snakes for fixed start positions")
+	ErrorNoRoomForSnake  = errors.New("not enough space to place snake")
+	ErrorNoRoomForFood   = errors.New("not enough space to place food")
+	ErrorNoMoveFound     = errors.New("move not provided for snake")
+	ErrorZeroLengthSnake = errors.New("snake is length zero")
+)
+
+// BoardState represents the board at a given time.
 type BoardState struct {
 	Height int32
 	Width  int32
@@ -107,6 +120,7 @@ type BoardState struct {
 	Snakes []Snake
 }
 
+// Snake represents a snake at a given time.
 type Snake struct {
 	ID              string
 	Body            []Coord
@@ -115,6 +129,7 @@ type Snake struct {
 	EliminatedBy    string
 }
 
+// SnakeMove determines a move for a snake.
 type SnakeMove struct {
 	ID   string
 	Move string

@@ -1,19 +1,17 @@
-package battlesnake
+package main
 
 import (
 	"math/rand"
 	"sort"
 )
 
-type RulesetError string
-
-func (err RulesetError) Error() string { return string(err) }
-
+// StandardRuleset contains the ruleset for a Standard game (1v1v1v1)
 type StandardRuleset struct {
 	FoodSpawnChance int32 // [0, 100]
 	MinimumFood     int32
 }
 
+// CreateNextBoardState generates a board state from a list of snake moves.
 func (r *StandardRuleset) CreateNextBoardState(prevState *BoardState, moves []SnakeMove) (*BoardState, error) {
 	// We specifically want to copy prevState, so as not to alter it directly.
 	nextState := &BoardState{
@@ -425,6 +423,7 @@ func (r *StandardRuleset) getEvenUnoccupiedPoints(b *BoardState) []Coord {
 	return evenUnoccupiedPoints
 }
 
+// IsGameOver returns whether there is only one snake left.
 func (r *StandardRuleset) IsGameOver(b *BoardState) (bool, error) {
 	numSnakesRemaining := 0
 	for i := 0; i < len(b.Snakes); i++ {

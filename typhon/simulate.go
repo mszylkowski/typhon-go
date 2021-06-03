@@ -6,46 +6,48 @@ import (
 	"io/ioutil"
 	"os"
 	"time"
-	"typhon/battlesnake"
 )
 
 var (
-	ruleset     = battlesnake.StandardRuleset{FoodSpawnChance: 100, MinimumFood: 1}
-	moveIndex   = map[string]int{battlesnake.MoveLeft: 0, battlesnake.MoveRight: 1, battlesnake.MoveDown: 2, battlesnake.MoveUp: 3}
-	allMoves    = []string{battlesnake.MoveLeft, battlesnake.MoveRight, battlesnake.MoveDown, battlesnake.MoveUp}
-	minMaxCount = 0
+	// Ruleset is the standard ruleset.
+	Ruleset = StandardRuleset{FoodSpawnChance: 100, MinimumFood: 1}
+	// MoveIndex contains at what index each move should be stored.
+	MoveIndex = map[string]int{MoveLeft: 0, MoveRight: 1, MoveDown: 2, MoveUp: 3}
+	// AllMoves contains a list of all the moves as strings.
+	AllMoves = []string{MoveLeft, MoveRight, MoveDown, MoveUp}
 )
 
-func simulate() {
+// Simulate runs the simulation for a secific file containing a MoveRequest JSON.
+func Simulate() {
 	minMaxDepth := -1
-	moveRequest := readMoveRequest("requests/sample_request_n_4.json")
+	moveRequest := readMoveRequest("requests/4.json")
 	moveRequest.Board.PrintMap(true)
 	start := time.Now()
 	move, heuristic := adaptiveMinMax(&moveRequest.Board, moveRequest.You.ID)
 	fmt.Println("Best move:", move, "with estimate", heuristic)
 	elapsed := time.Since(start)
-	fmt.Printf("MinMax ran %d branches for depth %d, took %s (%s per iteration)\n", minMaxCount, minMaxDepth, elapsed, time.Duration(int(elapsed)/minMaxCount))
+	fmt.Printf("MinMax ran for depth %d, took %s\n", minMaxDepth, elapsed)
 }
 
-func readMoveRequest(filePath string) battlesnake.MoveRequest {
+func readMoveRequest(filePath string) MoveRequest {
 	jsonFile, err := os.Open(filePath)
 	if err != nil {
 		println(err.Error())
 		defer jsonFile.Close()
-		return battlesnake.MoveRequest{}
+		return MoveRequest{}
 	}
 	byteValue, err := ioutil.ReadAll(jsonFile)
 	if err != nil {
 		println(err.Error())
 		defer jsonFile.Close()
-		return battlesnake.MoveRequest{}
+		return MoveRequest{}
 	}
-	var moveRequest battlesnake.MoveRequest
+	var moveRequest MoveRequest
 	err = json.Unmarshal(byteValue, &moveRequest)
 	if err != nil {
 		println(err.Error())
 		defer jsonFile.Close()
-		return battlesnake.MoveRequest{}
+		return MoveRequest{}
 	}
 	defer jsonFile.Close()
 	return moveRequest
