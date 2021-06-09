@@ -2,6 +2,11 @@ package main
 
 import (
 	"math"
+	"sort"
+)
+
+var(
+	DeadEstimate float64 = -100000
 )
 
 // HeuristicData contains the heuristics for a snake with respects to the BoardState.
@@ -25,11 +30,10 @@ type BoardChild struct {
 }
 
 // GetHeuristics calculates the heuristics for a BoardState and returns the scores for all snakes.
-func GetHeuristics(state *BoardState) map[string]HeuristicData {
-	snakes := state.Snakes
-	heuristics := make(map[string]HeuristicData, len(snakes))
-	boardVoronoi := state.GetBoardVoronoiMatrix()
-	for _, snake := range snakes {
+func GetHeuristics(state *BoardState, snakeID string) map[string]HeuristicData {
+	heuristics := make(map[string]HeuristicData, len(state.Snakes))
+	boardVoronoi := state.GetBoardVoronoiMatrix(snakeID)
+	for _, snake := range state.Snakes {
 		heuristic := HeuristicData{Health: snake.Health, Length: int32(len(snake.Body))}
 		if snake.EliminatedCause != NotEliminated {
 			heuristic.Health = -1
@@ -38,7 +42,25 @@ func GetHeuristics(state *BoardState) map[string]HeuristicData {
 		}
 		heuristics[snake.ID] = heuristic
 	}
-	// TODO(mszylkowski): Run voronoi to get the Squares Controlled by each snake and food
+	for _, food := range state.Food {
+		matrixIndex := food.X+food.Y*boardVoronoi.Width
+		snakeIndex := boardVoronoi.Matrix[matrixIndex]
+		if snakeIndex > 0 {
+			foodSnake := state.Snakes[snakeIndex - 1].ID
+			coordDist := CoordDistance{
+				Coord: food,
+				Dist: boardVoronoi.TurnMatrix[matrixIndex],
+			}
+			foodHeuristics := heuristics[foodSnake]
+			foodHeuristics.DistToFoods = append(foodHeuristics.DistToFoods, coordDist)
+			if len(foodHeuristics.DistToFoods) >= 2 {
+				sort.Slice(foodHeuristics.DistToFoods, func(i, j int) bool {
+					return foodHeuristics.DistToFoods[i].Dist < foodHeuristics.DistToFoods[j].Dist
+				})
+			}
+			heuristics[foodSnake] = foodHeuristics
+		}
+	}
 	return heuristics
 }
 
@@ -52,24 +74,39 @@ func Estimate(snakeID string, state *BoardState) float64 {
 		}
 	}
 	// Calculate death scenarios (before using heuristics so it's fast)
-	if ourSnake.EliminatedCause != NotEliminated && sumOtherHealths < 0 {
+	if ourSnake.EliminatedCause != NotEliminated && sumOtherHealths <= 0 {
 		return 0
 	} else if ourSnake.EliminatedCause != NotEliminated {
-		return math.Inf(-1)
-	} else if sumOtherHealths < 0 {
+		if ourSnake.EliminatedCause == EliminatedByHeadToHeadCollision || {
+			return DeadEstimate / 2
+		}
+		return DeadEstimate
+	} else if sumOtherHealths <= 0 && len(state.Snakes) > 1 {
 		return math.Inf(1)
 	}
-	heuristics := GetHeuristics(state)
+	heuristics := GetHeuristics(state, snakeID)
 	snakeHeuristic := heuristics[snakeID]
+	// Calculate distance to closest food.
 	foodDist := int32(100)
 	if len(snakeHeuristic.DistToFoods) > 0 {
-		foodDist = int32(snakeHeuristic.DistToFoods[0].Dist)
+		foodDist = int32(snakeHeuristic.DistToFoods[0].Dist) * 10
 	}
-	squaresControlled := snakeHeuristic.SquaresControlled
-	if squaresControlled < snakeHeuristic.Length {
-		return float64(squaresControlled) - 100
+	// Check if there's enough space for us.
+	if snakeHeuristic.SquaresControlled < snakeHeuristic.Length {
+		return float64(snakeHeuristic.SquaresControlled) - 100
 	}
-	return float64(snakeHeuristic.Health - foodDist*2 + snakeHeuristic.Length*100 + snakeHeuristic.SquaresControlled - sumOtherHealths)
+	squaresWeight := int32(1)
+	if snakeHeuristic.Length >= state.Width {
+		squaresWeight = 5
+	}
+	squaresControlled := float64(snakeHeuristic.SquaresControlled)
+	if state.SnakesAlive() > 2 {
+		squaresControlled = math.Min(float64(snakeHeuristic.SquaresControlled), float64(snakeHeuristic.Length * 2))
+	}
+
+	squaresControlledEstimate := squaresControlled * float64(squaresWeight)
+	healthEstimate := float64(snakeHeuristic.Length*100 - foodDist) - float64(snakeHeuristic.Health)
+	return squaresControlledEstimate + healthEstimate
 }
 
 // GetBoardChildrenStates returns all the children of a board, which represent states that could happen on the next turn.

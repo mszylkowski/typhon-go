@@ -42,6 +42,10 @@
                     {
                         "x": 2,
                         "y": 3
+                    },
+                    {
+                        "x": 2,
+                        "y": 2
                     }
                 ],
                 "latency": "111",
@@ -114,7 +118,7 @@
             {
                 "id": "purple",
                 "name": "Another Snake",
-                "health": 16,
+                "health": 41,
                 "body": [
                     {
                         "x": 2,

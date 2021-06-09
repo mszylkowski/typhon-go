@@ -13,6 +13,12 @@ func main() {
 		} else {
 			SimulateAll()
 		}
+	} else if len(args) > 1 && args[1] == "test" {
+		if len(args) > 2 {
+			Test(args[2])
+		} else {
+			TestAll()
+		}
 	} else if len(args) > 1 && (args[1] == "--help" || args[1] == "-h") {
 		fmt.Println("Typhon Battlesnake Server and local dev.\nUses Minimax with alpha-beta pruning, floodfill and food distances.")
 		fmt.Println("Usage:")

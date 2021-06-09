@@ -18,7 +18,7 @@ func config(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(PingResponse{
 		APIVersion: "1",
 		Author:     "typhon",
-		Color:      "#0b85e4",
+		Color:      "#2ba5f4",
 		Head:       "bendr",
 		Tail:       "freckled"},
 	)
@@ -30,7 +30,7 @@ func start(w http.ResponseWriter, r *http.Request) {
 }
 
 func move(w http.ResponseWriter, r *http.Request) {
-	println("POST /move")
+	println("\nPOST /move")
 	w.Header().Add("Content-Type", "application/json")
 	move := MoveUp
 	shout := "There was some error..."
@@ -41,8 +41,11 @@ func move(w http.ResponseWriter, r *http.Request) {
 	}
 	if err == nil {
 		snakeID := moveRequest.You.ID
-		bestMove, heuristic := adaptiveAlphaBeta(&moveRequest.Board, snakeID)
+		bestMove, heuristic := IterativeAlphaBeta(&moveRequest.Board, snakeID, RegularTimeout)
 		shout = fmt.Sprint("I like this game! ", heuristic)
+		if heuristic < 0 {
+			shout = fmt.Sprint("I don't like this game...", heuristic)
+		}
 		move = bestMove
 	} else {
 		fmt.Printf("Error: %s", err.Error())
@@ -85,6 +88,6 @@ func Serve(pretty bool) {
 	http.HandleFunc("/start", start)
 	http.HandleFunc("/move", move)
 	http.HandleFunc("/end", end)
-	println("Running on port :8080")
-	http.ListenAndServe(":8080", nil)
+	println("Running on port :15678")
+	http.ListenAndServe(":15678", nil)
 }

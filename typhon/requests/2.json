@@ -19,7 +19,31 @@
         ],
         "Snakes": [
             {
-                "ID": "gs_3Ttwq3KV9v8kvtQcCBBqCHrR",
+                "ID": "orange",
+                "Body": [
+                    {
+                        "x": 2,
+                        "y": 6
+                    },
+                    {
+                        "x": 1,
+                        "y": 6
+                    },
+                    {
+                        "x": 0,
+                        "y": 6
+                    },
+                    {
+                        "x": 0,
+                        "y": 7
+                    }
+                ],
+                "Health": 94,
+                "EliminatedCause": "",
+                "EliminatedBy": ""
+            },
+            {
+                "ID": "yellow",
                 "Body": [
                     {
                         "x": 8,
@@ -45,55 +69,10 @@
                 "Health": 99,
                 "EliminatedCause": "",
                 "EliminatedBy": ""
-            },
-            {
-                "ID": "gs_R4KDg9j9SfcDtHypC3DKvM9S",
-                "Body": [
-                    {
-                        "x": 2,
-                        "y": 6
-                    },
-                    {
-                        "x": 1,
-                        "y": 6
-                    },
-                    {
-                        "x": 0,
-                        "y": 6
-                    },
-                    {
-                        "x": 0,
-                        "y": 7
-                    }
-                ],
-                "Health": 94,
-                "EliminatedCause": "",
-                "EliminatedBy": ""
             }
         ]
     },
     "you": {
-        "ID": "gs_R4KDg9j9SfcDtHypC3DKvM9S",
-        "Body": [
-            {
-                "x": 2,
-                "y": 6
-            },
-            {
-                "x": 1,
-                "y": 6
-            },
-            {
-                "x": 0,
-                "y": 6
-            },
-            {
-                "x": 0,
-                "y": 7
-            }
-        ],
-        "Health": 94,
-        "EliminatedCause": "",
-        "EliminatedBy": ""
+        "ID": "orange"
     }
 }
