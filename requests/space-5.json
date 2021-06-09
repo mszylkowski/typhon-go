@@ -1,0 +1,119 @@
+{
+    "game": {
+        "id": "0f3d97d9-7410-4913-887d-5d91718ef7fc",
+        "timeout": 500
+    },
+    "turn": 32,
+    "board": {
+        "Height": 11,
+        "Width": 11,
+        "Food": [
+            {
+                "x": 8,
+                "y": 1
+            },
+            {
+                "x": 6,
+                "y": 0
+            },
+            {
+                "x": 6,
+                "y": 2
+            },
+            {
+                "x": 2,
+                "y": 2
+            }
+        ],
+        "Snakes": [
+            {
+                "ID": "gs_ymmpDtPc6RvQ7pbThq4VTSgd",
+                "Body": [
+                    {
+                        "x": 6,
+                        "y": 8
+                    },
+                    {
+                        "x": 6,
+                        "y": 7
+                    },
+                    {
+                        "x": 6,
+                        "y": 6
+                    },
+                    {
+                        "x": 5,
+                        "y": 6
+                    },
+                    {
+                        "x": 5,
+                        "y": 7
+                    },
+                    {
+                        "x": 5,
+                        "y": 8
+                    }
+                ],
+                "Health": 88,
+                "EliminatedCause": "",
+                "EliminatedBy": ""
+            },
+            {
+                "ID": "gs_7FfFJcSrkg9RmGdbSCVPX4DC",
+                "Body": [
+                    {
+                        "x": 5,
+                        "y": 9
+                    },
+                    {
+                        "x": 6,
+                        "y": 9
+                    },
+                    {
+                        "x": 6,
+                        "y": 10
+                    },
+                    {
+                        "x": 7,
+                        "y": 10
+                    },
+                    {
+                        "x": 8,
+                        "y": 10
+                    }
+                ],
+                "Health": 84,
+                "EliminatedCause": "",
+                "EliminatedBy": ""
+            }
+        ]
+    },
+    "you": {
+        "ID": "gs_7FfFJcSrkg9RmGdbSCVPX4DC",
+        "Body": [
+            {
+                "x": 5,
+                "y": 9
+            },
+            {
+                "x": 6,
+                "y": 9
+            },
+            {
+                "x": 6,
+                "y": 10
+            },
+            {
+                "x": 7,
+                "y": 10
+            },
+            {
+                "x": 8,
+                "y": 10
+            }
+        ],
+        "Health": 84,
+        "EliminatedCause": "",
+        "EliminatedBy": ""
+    }
+}

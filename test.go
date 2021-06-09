@@ -10,7 +10,9 @@ var (
 		"1.json": []string{MoveUp, MoveRight}, // Basic test for 1 snake
 		"2.json": []string{MoveDown}, // Basic test for 2 snakes
 		"3.json": []string{MoveUp, MoveRight}, // Basic test for 3 snakes
-		"4.json": []string{MoveUp, MoveRight}, // Basic test for 4 snakes
+		"4-1.json": []string{MoveUp, MoveRight}, // Basic test for 4 snakes
+		"4-2.json": []string{MoveRight}, // Basic test for 4 snakes
+		"4-3.json": []string{MoveLeft, MoveRight}, // Don't crash
 		"avoid.json": []string{MoveDown},
 		"close.json": []string{MoveUp},
 		"close-hard.json": []string{MoveUp},
@@ -18,11 +20,14 @@ var (
 		"eat-1.json": []string{MoveRight, MoveDown},
 		"eat-2.json": []string{MoveDown}, // With 4 snakes, we should eat instead of gaining space so early.
 		"eat-3.json": []string{MoveDown}, // With 2 snakes, we should eat instead of gaining space when already space is good.
+		"eat-4.json": []string{MoveUp}, // With 2 snakes, we should eat as it doesn't change our other metrics.
 		"kill.json": []string{MoveDown}, // Moving down will kill other snake, winning.
 		"roll.json": []string{MoveLeft}, // Moving left will walk into tail that will move.
 		"space-1.json": []string{MoveLeft},
 		"space-2.json": []string{MoveLeft}, // Moving right guarantees death, moving left has much more space.
 		"space-3.json": []string{MoveLeft}, // Moving left is the only way to have enough space remaining.
+		"space-4.json": []string{MoveDown}, // Moving down is the only way to have enough space remaining.
+		"space-5.json": []string{MoveLeft}, // Moving left is the only way to have space.
 		"untie.json": []string{MoveUp, MoveDown}, // Early on, try not to die with a tie even if it's a bit disadvantage.
 	}
 	LastEstimates []float64
@@ -83,7 +88,7 @@ func Test(fileName string) bool {
 			}
 		}
 		fmt.Printf("} got {%s: %.2f}\033[0m\n", move, estimate)
-		moveRequest.Board.PrintMap(true)
+		moveRequest.Board.PrintMap(true, moveRequest.You.ID)
 	} else {
 		fmt.Println("\033[92mPASS\033[0m -", fileName)
 	}

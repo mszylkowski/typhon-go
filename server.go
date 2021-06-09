@@ -6,8 +6,8 @@ import (
 	"io"
 	"io/ioutil"
 	"net/http"
-	"time"
 	"os"
+	"time"
 )
 
 var printPretty = false
@@ -43,7 +43,7 @@ func move(w http.ResponseWriter, r *http.Request) {
 	moveRequest, err := GenerateMoveRequest(r.Body)
 	startTime := time.Now()
 	if printPretty {
-		moveRequest.Board.PrintMap(true)
+		moveRequest.Board.PrintMap(true, moveRequest.You.ID)
 	}
 	if err == nil {
 		snakeID := moveRequest.You.ID

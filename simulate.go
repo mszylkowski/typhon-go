@@ -20,7 +20,7 @@ var (
 // Simulate runs the simulation for a secific file containing a MoveRequest JSON.
 func Simulate(fileName string) {
 	moveRequest := ReadMoveRequest("requests/" +  fileName)
-	moveRequest.Board.PrintMap(true)
+	moveRequest.Board.PrintMap(true, moveRequest.You.ID)
 	// start := time.Now()
 	count := 0
 	for count = 0; count < 1; count++ {
@@ -47,7 +47,7 @@ func SimulateAll() {
 	for _, file := range files {
 		fmt.Println("\nFile:", file.Name())
 		moveRequest := ReadMoveRequest("requests/" + file.Name())
-		moveRequest.Board.PrintMap(true)
+		moveRequest.Board.PrintMap(true, moveRequest.You.ID)
 		start := time.Now()
 		move, heuristic := IterativeAlphaBeta(&moveRequest.Board, moveRequest.You.ID, RegularTimeout)
 		fmt.Println("Best move:", move, "with estimate", heuristic)

@@ -14,7 +14,7 @@ const (
 )
 
 // PrintMap prints the BoardState, Foods and Snakes. pretty=true uses emojis (nicer), pretty=false uses ascii (faster)
-func (state *BoardState) PrintMap(pretty bool) {
+func (state *BoardState) PrintMap(pretty bool, snakeID string) {
 	chars := []int{'_', 'O', 'A', 'a'}
 	if pretty {
 		chars = []int{emojiEmpty, emojiFood, emojiHead, emojiBody}
@@ -34,7 +34,11 @@ func (state *BoardState) PrintMap(pretty bool) {
 	}
 	o.WriteString(fmt.Sprintf("Food %c: %v\n", rune(chars[1]), state.Food))
 	for i, s := range state.Snakes {
-		o.WriteString(fmt.Sprintf("%c %v\n", rune(i+chars[2]), s))
+		isSnakeString := "     ";
+		if s.ID == snakeID {
+			isSnakeString = "YOU->"
+		}
+		o.WriteString(fmt.Sprintf("%s%c %v\n", isSnakeString, rune(i+chars[2]), s))
 		if s.EliminatedCause != NotEliminated {
 			continue
 		}

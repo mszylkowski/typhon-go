@@ -7,7 +7,7 @@ import (
 )
 
 // RegularTimeout is the default time we'll spend computing iterative deepening.
-const RegularTimeout time.Duration = time.Millisecond * 300
+const RegularTimeout time.Duration = time.Millisecond * 250
 
 // NoMove should be the initial value for moveEstimate.Move.
 const NoMove string = "NoMove"
@@ -36,6 +36,7 @@ func IterativeAlphaBeta(board *BoardState, snakeID string, timeout time.Duration
 				return
 			default:
 				currMove, currEstimate := FixedAlphaBetaWithPriority(board, i, snakeID, localBestResponse.Move)
+				// fmt.Println(currMove, currEstimate, LastEstimates)
 				if time.Since(startTime) >= timeout {
 					break
 				}
@@ -51,7 +52,7 @@ func IterativeAlphaBeta(board *BoardState, snakeID string, timeout time.Duration
 		case response := <- responseChan:
 			if (time.Since(startTime) > timeout ||
 				math.IsInf(response.Estimate, 0) ||
-				(math.Abs(response.Estimate - bestResponse.Estimate) <= 1 && math.Abs(response.Estimate) > -DeadEstimate))  {
+				(math.Abs(response.Estimate - bestResponse.Estimate) <= 1 && math.Abs(response.Estimate) > -DeadEstimate * .5))  {
 				return response.Move, response.Estimate
 			} else {
 				bestResponse = response
@@ -64,7 +65,7 @@ func IterativeAlphaBeta(board *BoardState, snakeID string, timeout time.Duration
 
 func FixedAlphaBetaWithPriority(board *BoardState, depth int, snakeID string, movePriority string) (string, float64) {
 	move, estimate := FixedAlphaBeta(board, depth, snakeID)
-	if movePriority != NoMove && LastEstimates[MoveIndex[movePriority]] <= estimate {
+	if movePriority != NoMove && LastEstimates[MoveIndex[movePriority]] == estimate {
 		return movePriority, estimate
 	}
 	return move, estimate
