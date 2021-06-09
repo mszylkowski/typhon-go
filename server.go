@@ -7,6 +7,7 @@ import (
 	"io/ioutil"
 	"net/http"
 	"time"
+	"os"
 )
 
 var printPretty = false
@@ -93,11 +94,16 @@ func end(w http.ResponseWriter, r *http.Request) {
 
 // Serve creates the server on port 8080.
 func Serve(pretty bool) {
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "15678"
+	}
+
 	printPretty = pretty
 	http.HandleFunc("/", config)
 	http.HandleFunc("/start", start)
 	http.HandleFunc("/move", move)
 	http.HandleFunc("/end", end)
-	println("Running on port :15678")
-	http.ListenAndServe(":15678", nil)
+	fmt.Println("Running on port", port)
+	http.ListenAndServe(":" + port, nil)
 }
