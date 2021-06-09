@@ -6,8 +6,11 @@ import (
 	"time"
 )
 
+// RegularTimeout is the default time we'll spend computing iterative deepening.
+const RegularTimeout time.Duration = time.Millisecond * 300
 
-const RegularTimeout time.Duration = time.Millisecond * 250
+// NoMove should be the initial value for moveEstimate.Move.
+const NoMove string = "NoMove"
 
 type moveEstimate struct {
 	Move string
@@ -20,13 +23,13 @@ func IterativeAlphaBeta(board *BoardState, snakeID string, timeout time.Duration
 	aliveSnakes := board.SnakesAlive()
 	startTime := time.Now()
 
-	bestResponse := moveEstimate{}
+	bestResponse := moveEstimate{Move: NoMove, Estimate: 0, Depth: 0}
 	responseChan := make(chan moveEstimate)
 	timeoutChan := time.After(timeout)
 	ctx, cancel := context.WithTimeout(context.Background(), timeout)
 	defer cancel()
 	go func() {
-		localBestResponse := moveEstimate{}
+		localBestResponse := moveEstimate{Move: NoMove}
 		for i := MinMaxDepth[aliveSnakes]; time.Since(startTime) < timeout; i++ {
 			select {
 			case <- ctx.Done():
@@ -61,7 +64,7 @@ func IterativeAlphaBeta(board *BoardState, snakeID string, timeout time.Duration
 
 func FixedAlphaBetaWithPriority(board *BoardState, depth int, snakeID string, movePriority string) (string, float64) {
 	move, estimate := FixedAlphaBeta(board, depth, snakeID)
-	if len(movePriority) > 0 && LastEstimates[MoveIndex[movePriority]] <= estimate {
+	if movePriority != NoMove && LastEstimates[MoveIndex[movePriority]] <= estimate {
 		return movePriority, estimate
 	}
 	return move, estimate

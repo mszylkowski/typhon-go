@@ -12,7 +12,7 @@ import (
 var printPretty = false
 
 func config(w http.ResponseWriter, r *http.Request) {
-	println("GET /")
+	fmt.Println("\nGET /")
 	w.Header().Add("Content-Type", "application/json")
 
 	json.NewEncoder(w).Encode(PingResponse{
@@ -25,7 +25,12 @@ func config(w http.ResponseWriter, r *http.Request) {
 }
 
 func start(w http.ResponseWriter, r *http.Request) {
-	println("GET /start")
+	moveRequest, err := GenerateMoveRequest(r.Body)
+	if err == nil {
+		fmt.Printf("\nGET /start https://play.battlesnake.com/g/%s\n", moveRequest.Game.ID)
+	} else {
+		println("\nGET /start %s", err.Error())
+	}
 	fmt.Fprint(w, "ok")
 }
 
@@ -77,7 +82,12 @@ func GenerateMoveRequest(r io.Reader) (MoveRequest, error) {
 }
 
 func end(w http.ResponseWriter, r *http.Request) {
-	println("GET /end")
+	moveRequest, err := GenerateMoveRequest(r.Body)
+	if err == nil {
+		fmt.Printf("\nGET /end https://play.battlesnake.com/g/%s\n", moveRequest.Game.ID)
+	} else {
+		println("\nGET /end %s", err.Error())
+	}
 	fmt.Fprint(w, "ok")
 }
 

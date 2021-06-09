@@ -75,14 +75,24 @@ func Estimate(snakeID string, state *BoardState) float64 {
 	}
 	// Calculate death scenarios (before using heuristics so it's fast)
 	if ourSnake.EliminatedCause != NotEliminated && sumOtherHealths <= 0 {
-		return 0
+		return DeadEstimate * 0.01 // Used to fix untie.json
 	} else if ourSnake.EliminatedCause != NotEliminated {
-		if ourSnake.EliminatedCause == EliminatedByHeadToHeadCollision || {
-			return DeadEstimate / 2
+		if ourSnake.EliminatedCause == EliminatedByHeadToHeadCollision {
+			return DeadEstimate * 0.8
+		}
+		if ourSnake.EliminatedCause == EliminatedByCollision {
+			return DeadEstimate * 0.9
 		}
 		return DeadEstimate
 	} else if sumOtherHealths <= 0 && len(state.Snakes) > 1 {
 		return math.Inf(1)
+	}
+	if state.SnakesAlive() == 2 {
+		for _, snake := range state.Snakes {
+			if snake.ID != snakeID {
+				return EstimateForTwoSnakes(state, snakeID, snake.ID)
+			}
+		}
 	}
 	heuristics := GetHeuristics(state, snakeID)
 	snakeHeuristic := heuristics[snakeID]
@@ -107,6 +117,30 @@ func Estimate(snakeID string, state *BoardState) float64 {
 	squaresControlledEstimate := squaresControlled * float64(squaresWeight)
 	healthEstimate := float64(snakeHeuristic.Length*100 - foodDist) - float64(snakeHeuristic.Health)
 	return squaresControlledEstimate + healthEstimate
+}
+
+func EstimateForTwoSnakes(state *BoardState, ourID string, theirID string) float64 {
+	heuristics := GetHeuristics(state, ourID)
+	ourHeuristic := heuristics[ourID]
+	theirHeuristic := heuristics[theirID]
+	theirEstimate := 0.0
+	// Calculate distance to closest food.
+	ourFoodDist, theirFoodDist := int32(100), int32(100)
+	if len(ourHeuristic.DistToFoods) > 0 {
+		ourFoodDist = int32(ourHeuristic.DistToFoods[0].Dist) * 10
+	}
+	if len(theirHeuristic.DistToFoods) > 0 {
+		theirFoodDist = int32(theirHeuristic.DistToFoods[0].Dist) * 10
+	}
+	// Check if there's enough space for us.
+	if ourHeuristic.SquaresControlled < ourHeuristic.Length {
+		return float64(ourHeuristic.SquaresControlled - ourHeuristic.Length) - 100
+	} else if theirHeuristic.SquaresControlled < theirHeuristic.Length {
+		theirEstimate += float64(theirHeuristic.SquaresControlled - theirHeuristic.Length) - 100
+	}
+	squaresControlledEstimate := float64(ourHeuristic.SquaresControlled * 2 - theirHeuristic.SquaresControlled)
+	healthEstimate := float64((ourHeuristic.Length - theirHeuristic.Length)*100 - ourFoodDist + theirFoodDist - ourHeuristic.Health)
+	return squaresControlledEstimate + healthEstimate - theirEstimate
 }
 
 // GetBoardChildrenStates returns all the children of a board, which represent states that could happen on the next turn.

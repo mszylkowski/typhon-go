@@ -7,21 +7,23 @@ import (
 
 var (
 	TestResults map[string][]string = map[string][]string{
-		"1.json": []string{MoveUp, MoveRight},
-		"2.json": []string{MoveDown},
-		"3.json": []string{MoveUp, MoveRight},
-		"4.json": []string{MoveUp, MoveRight},
+		"1.json": []string{MoveUp, MoveRight}, // Basic test for 1 snake
+		"2.json": []string{MoveDown}, // Basic test for 2 snakes
+		"3.json": []string{MoveUp, MoveRight}, // Basic test for 3 snakes
+		"4.json": []string{MoveUp, MoveRight}, // Basic test for 4 snakes
 		"avoid.json": []string{MoveDown},
 		"close.json": []string{MoveUp},
 		"close-hard.json": []string{MoveUp},
-		"dead.json": []string{MoveLeft},
-		"eat.json": []string{MoveRight, MoveDown},
-		"eat-2.json": []string{MoveLeft},
-		"eat-3.json": []string{MoveDown},
-		"eat-4.json": []string{MoveDown},
-		"kill.json": []string{MoveDown},
-		"roll.json": []string{MoveLeft},
-		"space.json": []string{MoveLeft},
+		"dead.json": []string{MoveLeft}, // Snake will die, try to survive as much as possible.
+		"eat-1.json": []string{MoveRight, MoveDown},
+		"eat-2.json": []string{MoveDown}, // With 4 snakes, we should eat instead of gaining space so early.
+		"eat-3.json": []string{MoveDown}, // With 2 snakes, we should eat instead of gaining space when already space is good.
+		"kill.json": []string{MoveDown}, // Moving down will kill other snake, winning.
+		"roll.json": []string{MoveLeft}, // Moving left will walk into tail that will move.
+		"space-1.json": []string{MoveLeft},
+		"space-2.json": []string{MoveLeft}, // Moving right guarantees death, moving left has much more space.
+		"space-3.json": []string{MoveLeft}, // Moving left is the only way to have enough space remaining.
+		"untie.json": []string{MoveUp, MoveDown}, // Early on, try not to die with a tie even if it's a bit disadvantage.
 	}
 	LastEstimates []float64
 	LastIterativeEstimates []float64

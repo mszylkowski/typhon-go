@@ -13,7 +13,7 @@ var (
 // Beta keeps our best response to a given move by our opponents (used to skip moves of us if the first moves we make are good enough).
 func alphaBetaStep(board *BoardState, depth int, snakeID string, alpha float64, beta float64) (string, float64) {
 	// Check if dead
-	if board.IsGameOver() || board.SnakeById(snakeID).EliminatedCause != NotEliminated {
+	if board.IsGameOver() || board.GetSnake(snakeID).EliminatedCause != NotEliminated {
 		return "game over", Estimate(snakeID, board) - float64(depth)
 	}
 
