@@ -10,7 +10,7 @@ import (
 
 var (
 	// Ruleset is the standard ruleset.
-	Ruleset = StandardRuleset{FoodSpawnChance: 100, MinimumFood: 1}
+	Ruleset = StandardRuleset{FoodSpawnChance: 15, MinimumFood: 1}
 	// MoveIndex contains at what index each move should be stored.
 	MoveIndex = map[string]int{MoveLeft: 0, MoveRight: 1, MoveDown: 2, MoveUp: 3}
 	// AllMoves contains a list of all the moves as strings.
@@ -21,12 +21,12 @@ var (
 func Simulate(fileName string) {
 	moveRequest := ReadMoveRequest("requests/" +  fileName)
 	moveRequest.Board.PrintMap(true, moveRequest.You.ID)
-	// start := time.Now()
+	start := time.Now()
 	count := 0
 	for count = 0; count < 1; count++ {
+		move, heuristic := FixedAlphaBeta(&moveRequest.Board, AlphaBetaDepth[moveRequest.Board.SnakesAlive()], moveRequest.You.ID)
 		// move, heuristic := IterativeAlphaBeta(&moveRequest.Board, moveRequest.You.ID, RegularTimeout)
-		move, heuristic := IterativeAlphaBeta(&moveRequest.Board, moveRequest.You.ID, RegularTimeout)
-		fmt.Println("Best move:", move, "with estimate", heuristic)
+		fmt.Println("Best move:", move, "with estimate", heuristic, "after", time.Since(start))
 	}
 	// fmt.Printf("Simulated iterative alphabeta %d times, took %s (%s each)\n", count, time.Since(start), time.Duration(int(time.Since(start))/count))
 
@@ -49,7 +49,8 @@ func SimulateAll() {
 		moveRequest := ReadMoveRequest("requests/" + file.Name())
 		moveRequest.Board.PrintMap(true, moveRequest.You.ID)
 		start := time.Now()
-		move, heuristic := IterativeAlphaBeta(&moveRequest.Board, moveRequest.You.ID, RegularTimeout)
+		// move, heuristic := IterativeAlphaBeta(&moveRequest.Board, moveRequest.You.ID, RegularTimeout)
+		move, heuristic := FixedAlphaBeta(&moveRequest.Board, AlphaBetaDepth[moveRequest.Board.SnakesAlive()], moveRequest.You.ID)
 		fmt.Println("Best move:", move, "with estimate", heuristic)
 		fmt.Printf("Simulated alphabeta, took %s\n", time.Since(start))
 	}

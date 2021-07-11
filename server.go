@@ -20,6 +20,8 @@ func config(w http.ResponseWriter, r *http.Request) {
 		APIVersion: "1",
 		Author:     "typhon",
 		Color:      "#2ba5f4",
+		// Color:      "#fafafa",
+		// Color:      "#f5e608",
 		Head:       "bendr",
 		Tail:       "freckled"},
 	)
@@ -41,26 +43,27 @@ func move(w http.ResponseWriter, r *http.Request) {
 	move := MoveUp
 	shout := "There was some error..."
 	moveRequest, err := GenerateMoveRequest(r.Body)
+	// if printPretty {
+	// 	byteValue, _ := json.Marshal(moveRequest)
+	// 	fmt.Printf("JSON: %s\n", byteValue)
+	// }
 	startTime := time.Now()
 	if printPretty {
 		moveRequest.Board.PrintMap(true, moveRequest.You.ID)
 	}
 	if err == nil {
 		snakeID := moveRequest.You.ID
-		bestMove, heuristic := IterativeAlphaBeta(&moveRequest.Board, snakeID, RegularTimeout)
-		shout = fmt.Sprint("I like this game! ", heuristic)
-		if heuristic < 0 {
-			shout = fmt.Sprint("I don't like this game...", heuristic)
+		bestMove := IterativeAlphaBeta(&moveRequest.Board, snakeID, RegularTimeout)
+		shout = "I like this game!"
+		if bestMove.Estimate < 0 {
+			shout = "I don't like this game..."
+		} else if bestMove.Estimate == 0 {
+			shout = "Idk whats going on..."
 		}
-		move = bestMove
+		move = bestMove.Move
+		fmt.Printf("%s {Move: %s, Shout: %s, Confidence: %.0f} in %s (Depth: %d)\n", moveRequest.You.ID, move, shout, bestMove.Estimate, time.Since(startTime), bestMove.Depth)
 	} else {
 		fmt.Printf("Error: %s", err.Error())
-	}
-
-	fmt.Printf("%s {Move: %s, Shout: %s} in %s\n", moveRequest.You.ID, move, shout, time.Since(startTime))
-	if printPretty {
-		byteValue, _ := json.Marshal(moveRequest)
-		fmt.Printf("JSON: %s\n", byteValue)
 	}
 	json.NewEncoder(w).Encode(PlayerResponse{
 		Move:  move,
@@ -79,6 +82,11 @@ func GenerateMoveRequest(r io.Reader) (MoveRequest, error) {
 	if err != nil {
 		return MoveRequest{}, err
 	}
+	for i, snake := range moveRequest.Board.Snakes {
+		if snake.Body[0].X >= moveRequest.Board.Width || snake.Body[0].X < 0 || snake.Body[0].Y >= moveRequest.Board.Height || snake.Body[0].Y < 0 {
+			moveRequest.Board.Snakes[i].EliminatedCause = EliminatedByOutOfBounds
+		}
+	}
 	return moveRequest, nil
 }
 
@@ -86,6 +94,7 @@ func end(w http.ResponseWriter, r *http.Request) {
 	moveRequest, err := GenerateMoveRequest(r.Body)
 	if err == nil {
 		fmt.Printf("\nGET /end https://play.battlesnake.com/g/%s\n", moveRequest.Game.ID)
+		moveRequest.Board.PrintMap(true, moveRequest.You.ID)
 	} else {
 		println("\nGET /end %s", err.Error())
 	}
@@ -98,6 +107,9 @@ func Serve(pretty bool) {
 	if port == "" {
 		port = "15678"
 	}
+
+	fmt.Println("Using config for 4:", StandardConfigFor4)
+	fmt.Println("Using config for 2:", StandardConfigFor2)
 
 	printPretty = pretty
 	http.HandleFunc("/", config)

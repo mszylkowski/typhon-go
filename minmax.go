@@ -25,7 +25,8 @@ func minMaxStep(board *BoardState, depth int, snakeID string) (string, float64) 
 	for _, child := range children {
 		ourMove := child.GetMoveBy(snakeID)
 		heuristicsIndex := MoveIndex[ourMove]
-		_, minMaxVal := minMaxStep(&child.State, depth-1, snakeID)
+		childState, _ := Ruleset.CreateNextBoardState(board, child.Moves)
+		_, minMaxVal := minMaxStep(childState, depth-1, snakeID)
 		if minMaxVal < minHeuristics[heuristicsIndex] {
 			minHeuristics[heuristicsIndex] = minMaxVal
 		}

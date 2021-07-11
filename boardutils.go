@@ -13,7 +13,7 @@ const (
 	emojiBody  = '🟧'
 )
 
-// PrintMap prints the BoardState, Foods and Snakes. pretty=true uses emojis (nicer), pretty=false uses ascii (faster)
+// PrintMap prints the BoardState, Foods and Snakes. pretty=true uses emojis (nicer), pretty=false uses ascii (faster). The snake passed by snakeID is always orange.
 func (state *BoardState) PrintMap(pretty bool, snakeID string) {
 	chars := []int{'_', 'O', 'A', 'a'}
 	if pretty {
@@ -32,15 +32,15 @@ func (state *BoardState) PrintMap(pretty bool, snakeID string) {
 	for _, f := range state.Food {
 		board[f.X][f.Y] = rune(chars[1])
 	}
-	o.WriteString(fmt.Sprintf("Food %c: %v\n", rune(chars[1]), state.Food))
+	// o.WriteString(fmt.Sprintf("Food %c: %v\n", rune(chars[1]), state.Food))
 	for i, s := range state.Snakes {
-		isSnakeString := "     ";
-		if s.ID == snakeID {
-			isSnakeString = "YOU->"
-		}
-		o.WriteString(fmt.Sprintf("%s%c %v\n", isSnakeString, rune(i+chars[2]), s))
 		if s.EliminatedCause != NotEliminated {
 			continue
+		}
+		if state.Snakes[i].ID == snakeID {
+			i = 0
+		} else {
+			i = (i+2) % 3 + 1
 		}
 		for j, b := range s.Body {
 			if j == 0 {
@@ -50,11 +50,27 @@ func (state *BoardState) PrintMap(pretty bool, snakeID string) {
 			}
 		}
 	}
+	snakeI := 0
 	for y := state.Height - 1; y >= 0; y-- {
 		for x := int32(0); x < state.Width; x++ {
 			o.WriteRune(board[x][y])
 		}
-		o.WriteString("\n")
+		if snakeI >= len(state.Snakes) {
+			o.WriteString("\n")
+			continue
+		}
+		colorI := snakeI
+		if state.Snakes[colorI].ID == snakeID {
+			colorI = 0
+		} else {
+			colorI = (colorI+2) % 3 + 1
+		}
+		if state.Snakes[snakeI].EliminatedCause == NotEliminated {
+			o.WriteString(fmt.Sprintf(" %c Id:%s Health:%02d Length:%02d\n", rune(colorI+chars[2]), state.Snakes[snakeI].ID, state.Snakes[snakeI].Health, len(state.Snakes[snakeI].Body)))
+		} else {
+			o.WriteString(fmt.Sprintf(" %c Id:%s Health:00 Length:00\n", rune(colorI+chars[2]), state.Snakes[snakeI].ID))
+		}
+		snakeI++
 	}
 	print(o.String())
 }
@@ -120,7 +136,7 @@ type snakeIndex struct {
 }
 
 // GetBoardVoronoiMatrix calculates the control matrix and turn matrix for the BoardState, and can be short-circuited for speed.
-func (state *BoardState) GetBoardVoronoiMatrix(snakeID string) BoardVoronoiMatrix {
+func (state *BoardState) GetBoardVoronoiMatrix(snakeID string, depth int) BoardVoronoiMatrix {
 	matrix := make([]int32, state.Height*state.Width)
 	turnMatrix := make([]int32, state.Height*state.Width) // Turn = DistanceFromHead
 	snakesAlive := make([]bool, len(state.Snakes))         // List of snakes alive
@@ -147,7 +163,7 @@ func (state *BoardState) GetBoardVoronoiMatrix(snakeID string) BoardVoronoiMatri
 			return len(snakes[i].Snake.Body) > len(snakes[j].Snake.Body)
 		}
 		if snakes[i].Snake.ID == snakeID || snakes[j].Snake.ID == snakeID {
-			return snakes[j].Snake.ID == snakeID
+			return snakes[i].Snake.ID == snakeID
 		}
 		return snakes[i].Snake.Health > snakes[j].Snake.Health
 	})
@@ -164,7 +180,7 @@ func (state *BoardState) GetBoardVoronoiMatrix(snakeID string) BoardVoronoiMatri
 		}
 	}
 	// In each turn, expand all the openSets for all snakes
-	for currTurn := int32(1); currTurn < 12; currTurn++ {
+	for currTurn := int32(1); currTurn <= int32(depth); currTurn++ {
 		sizeOfAllOpenSets := 0 // Used to know when to stop the expansion
 		for i, snake := range snakes {
 			if len(openSets[i]) == 0 {
@@ -212,21 +228,23 @@ func (state *BoardState) GetBoardVoronoiMatrix(snakeID string) BoardVoronoiMatri
 			break
 		}
 	}
-	// // Print matrix and turnMatrix with this:
-	// for y := int32(state.Height) - 1; y >= 0; y-- {
-	// 	for x := int32(0); x < state.Width; x++ {
-	// 		fmt.Printf("%3d", matrix[x + y * state.Width])
-	// 	}
-	// 	fmt.Print("\t\t")
-	// 	for x := int32(0); x < state.Width; x++ {
-	// 		fmt.Printf("%3d", turnMatrix[x + y * state.Width])
-	// 	}
-	// 	fmt.Println()
-	// }
 	for i, snake := range snakes {
 		closedSetSizes[snake.Snake.ID] = int32(len(closedSets[i])-1) + tailReaches[snake.Snake.ID] // Squares controlled minus head, plus the length of the snakes whose tail you reach
 	}
 	return BoardVoronoiMatrix{Matrix: matrix, TurnMatrix: turnMatrix, Width: state.Width, Height: state.Height, ClosedSetSizes: closedSetSizes}
+}
+
+func (state *BoardVoronoiMatrix) PrintMap() {
+	for y := int32(state.Height) - 1; y >= 0; y-- {
+		for x := int32(0); x < state.Width; x++ {
+			fmt.Printf("%3d", state.Matrix[x + y * state.Width])
+		}
+		fmt.Print("\t\t")
+		for x := int32(0); x < state.Width; x++ {
+			fmt.Printf("%3d", state.TurnMatrix[x + y * state.Width])
+		}
+		fmt.Println()
+	}
 }
 
 func (state *BoardState) GetSnake(ID string) *Snake {

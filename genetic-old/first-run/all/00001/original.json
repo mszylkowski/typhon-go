@@ -1,0 +1,11 @@
+{
+    "FoodDistanceWeight": -8,
+    "FoodLengthWeight": 0,
+    "NoFoodPenalization": -80,
+    "SquaresControlledWeight": 1,
+    "NoSquaresControlledPenalization": -1,
+    "LengthDiffWeight": 0,
+    "LengthWeight": 100,
+    "HealthWeight": -1,
+    "SnakesRemainingWeight": 0
+}

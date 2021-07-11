@@ -1,0 +1,83 @@
+{
+    "game": {
+        "id": "a132b30c-8a52-442f-9022-d3811e7f85a0",
+        "timeout": 500
+    },
+    "turn": 20,
+    "board": {
+        "Height": 11,
+        "Width": 11,
+        "Snakes": [
+            {
+                "ID": "gs_MpJpqy4Vmx6BcqtrVPyQpFp4",
+                "Name": "amphibious-arthur",
+                "URL": "",
+                "Body": [
+                    {
+                        "X": 6,
+                        "Y": 6
+                    },
+                    {
+                        "X": 6,
+                        "Y": 5
+                    },
+                    {
+                        "X": 6,
+                        "Y": 4
+                    },
+                    {
+                        "X": 6,
+                        "Y": 3
+                    }
+                ],
+                "Health": 88,
+                "EliminatedBy": "",
+                "EliminatedCause": ""
+            },
+            {
+                "ID": "gs_KtC4ccj6bJHk7dvyhtBcSWTJ",
+                "Name": "TyphonGo@matt",
+                "URL": "",
+                "Body": [
+                    {
+                        "X": 7,
+                        "Y": 5
+                    },
+                    {
+                        "X": 8,
+                        "Y": 5
+                    },
+                    {
+                        "X": 9,
+                        "Y": 5
+                    },
+                    {
+                        "X": 10,
+                        "Y": 5
+                    },
+                    {
+                        "X": 10,
+                        "Y": 4
+                    }
+                ],
+                "Health": 96,
+                "EliminatedBy": "",
+                "EliminatedCause": ""
+            }
+        ],
+        "Food": [
+            {
+                "X": 8,
+                "Y": 8
+            },
+            {
+                "X": 6,
+                "Y": 8
+            }
+        ],
+        "Hazards": []
+    },
+    "you": {
+        "ID": "gs_KtC4ccj6bJHk7dvyhtBcSWTJ"
+    }
+}

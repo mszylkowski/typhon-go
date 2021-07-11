@@ -1,2 +1,5 @@
 **/vendor
 **.zip
+configs/
+originalconfigs/
+genetic/
