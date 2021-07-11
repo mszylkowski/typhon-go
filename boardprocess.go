@@ -23,76 +23,8 @@ type SnakeConfig struct {
 	LengthChangeWeight		float64
 }
 
-
-// var StandardConfigFor4 SnakeConfig = readConfig("genetic-old/third-run/mores", "config_s86_2787.json")
-// var StandardConfigFor4 SnakeConfig = readConfig("genetic/all/00007", "config_14_old.json")
 var StandardConfigFor4 SnakeConfig = readConfig("genetic/all/00026", "config_mut_4643.json")
-// var StandardConfigFor2 SnakeConfig = readConfig("genetic-old/third-run/twos", "config_s96_2483.json")
-// var StandardConfigFor2 SnakeConfig = readConfig("genetic/twos/00004", "config_14_old.json")
 var StandardConfigFor2 SnakeConfig = readConfig("genetic/twos/00015", "config_off_9643.json")
-
-// var StandardConfigFor4 = SnakeConfig{
-// 	FoodDistanceWeight:      -8,
-// 	FoodLengthWeight:        0,
-// 	NoFoodPenalization:      -80,
-// 	SquaresControlledWeight: 1,
-// 	NoSquaresControlledPenalization: -1,
-// 	LengthDiffWeight:        0,
-// 	LengthWeight:            100,
-// 	HealthWeight:            -1,
-// 	SnakesRemainingWeight:   0,
-// }
-
-// var StandardConfigFor4 = SnakeConfig{
-//     FoodDistanceWeight: -1.9683846587370617,
-//     FoodLengthWeight: 0.749374528909337,
-//     NoFoodPenalization: -31.40462836790604,
-//     SquaresControlledWeight: 5.040779489397178,
-//     NoSquaresControlledPenalization: -39.07615865797842,
-//     LengthDiffWeight: 45.310780575880486,
-//     LengthWeight: 186.8620704900354,
-//     HealthWeight: 11.201232678104814,
-//     SnakesRemainingWeight: -22.49189854175159,
-//     LengthChangeWeight: 123.46633999762861,
-// }
-
-// var StandardConfigFor2 = SnakeConfig{
-// 	FoodDistanceWeight:      -8,
-// 	FoodLengthWeight:        0,
-// 	NoFoodPenalization:      -80,
-// 	SquaresControlledWeight: 1,
-// 	NoSquaresControlledPenalization: -1,
-// 	LengthDiffWeight:        100,
-// 	LengthWeight:            0,
-// 	HealthWeight:            -1,
-// 	SnakesRemainingWeight:   0,
-// }
-
-// var StandardConfigFor2 = SnakeConfig{
-//     FoodDistanceWeight: -3.938500461118876,
-//     FoodLengthWeight: 0.6772869601284204,
-//     NoFoodPenalization: -55.44936995056264,
-//     SquaresControlledWeight: 15.630026310454445,
-//     NoSquaresControlledPenalization: -169.7546240853725,
-//     LengthDiffWeight: 148.90822011893965,
-//     LengthWeight: 100.85859682168932,
-//     HealthWeight: 41.69519613113013,
-//     SnakesRemainingWeight: -149.6908145097515,
-//     LengthChangeWeight: 10.987722351017595,
-// }
-
-// var StandardConfigFor2 = SnakeConfig{
-//     FoodDistanceWeight: -3.7019844525663292,
-//     FoodLengthWeight: 0.3132307200285847,
-//     NoFoodPenalization: -42.07202907925903,
-//     SquaresControlledWeight: 0.9930838069249927,
-//     NoSquaresControlledPenalization: -3.122139466891861,
-//     LengthDiffWeight: 57.10509152076318,
-//     LengthWeight: 184.5694865746058,
-//     HealthWeight: 22.84204506538542,
-//     SnakesRemainingWeight: -18.68763360443705,
-//     LengthChangeWeight: 161.83042309499882,
-// }
 
 // HeuristicData contains the heuristics for a snake with respects to the BoardState.
 type HeuristicData struct {
