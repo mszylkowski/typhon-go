@@ -1,0 +1,151 @@
+{
+    "game": {
+        "id": "5efd1a11-86bb-4e05-93d1-65b981267fb1",
+        "timeout": 500
+    },
+    "turn": 42,
+    "board": {
+        "Height": 11,
+        "Width": 11,
+        "Food": [
+            {
+                "x": 0,
+                "y": 7
+            }
+        ],
+        "Snakes": [
+            {
+                "ID": "gs_HjGvFcbKFMhvhM7CJrM4984M",
+                "Body": [
+                    {
+                        "x": 5,
+                        "y": 7
+                    },
+                    {
+                        "x": 6,
+                        "y": 7
+                    },
+                    {
+                        "x": 7,
+                        "y": 7
+                    },
+                    {
+                        "x": 7,
+                        "y": 6
+                    },
+                    {
+                        "x": 7,
+                        "y": 5
+                    },
+                    {
+                        "x": 6,
+                        "y": 5
+                    },
+                    {
+                        "x": 6,
+                        "y": 6
+                    },
+                    {
+                        "x": 5,
+                        "y": 6
+                    },
+                    {
+                        "x": 5,
+                        "y": 5
+                    },
+                    {
+                        "x": 4,
+                        "y": 5
+                    }
+                ],
+                "Health": 98,
+                "EliminatedCause": "",
+                "EliminatedBy": ""
+            },
+            {
+                "ID": "gs_dM7MxpyPSmWc9XcY3W9P4Jk4",
+                "Body": [
+                    {
+                        "x": 2,
+                        "y": 0
+                    },
+                    {
+                        "x": 3,
+                        "y": 0
+                    },
+                    {
+                        "x": 4,
+                        "y": 0
+                    },
+                    {
+                        "x": 5,
+                        "y": 0
+                    },
+                    {
+                        "x": 6,
+                        "y": 0
+                    },
+                    {
+                        "x": 7,
+                        "y": 0
+                    },
+                    {
+                        "x": 7,
+                        "y": 1
+                    }
+                ],
+                "Health": 95,
+                "EliminatedCause": "",
+                "EliminatedBy": ""
+            },
+            {
+                "ID": "gs_mdjVmvVm44tRqBRbTrmJTtKc",
+                "Body": [
+                    {
+                        "x": 0,
+                        "y": 8
+                    },
+                    {
+                        "x": 0,
+                        "y": 9
+                    },
+                    {
+                        "x": 1,
+                        "y": 9
+                    },
+                    {
+                        "x": 2,
+                        "y": 9
+                    }
+                ],
+                "Health": 60,
+                "EliminatedCause": "",
+                "EliminatedBy": ""
+            }
+        ]
+    },
+    "you": {
+        "ID": "gs_mdjVmvVm44tRqBRbTrmJTtKc",
+        "Body": [
+            {
+                "x": 0,
+                "y": 8
+            },
+            {
+                "x": 0,
+                "y": 9
+            },
+            {
+                "x": 1,
+                "y": 9
+            },
+            {
+                "x": 2,
+                "y": 9
+            }
+        ],
+        "Health": 60,
+        "EliminatedCause": "",
+        "EliminatedBy": ""
+    }
+}

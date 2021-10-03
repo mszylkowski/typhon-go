@@ -424,12 +424,11 @@ func (r *StandardRuleset) getEvenUnoccupiedPoints(b *BoardState) []Coord {
 }
 
 // IsGameOver returns whether there is only one snake left.
-func (r *StandardRuleset) IsGameOver(b *BoardState) (bool, error) {
-	numSnakesRemaining := 0
-	for i := 0; i < len(b.Snakes); i++ {
-		if b.Snakes[i].EliminatedCause == NotEliminated {
-			numSnakesRemaining++
-		}
+func (b *BoardState) IsGameOver() bool {
+	numSnakesRemaining := b.SnakesAlive()
+	totalSnakes := len(b.Snakes)
+	if totalSnakes > 1 {
+		return numSnakesRemaining <= 1
 	}
-	return numSnakesRemaining <= 1, nil
+	return numSnakesRemaining <= 0
 }

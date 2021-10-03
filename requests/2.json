@@ -1,0 +1,78 @@
+{
+    "game": {
+        "id": "c135bb39-0e5b-4b56-b1bd-1fe277dcf09a",
+        "timeout": 500
+    },
+    "turn": 8,
+    "board": {
+        "Height": 11,
+        "Width": 11,
+        "Food": [
+            {
+                "x": 5,
+                "y": 5
+            },
+            {
+                "x": 1,
+                "y": 4
+            }
+        ],
+        "Snakes": [
+            {
+                "ID": "orange",
+                "Body": [
+                    {
+                        "x": 2,
+                        "y": 6
+                    },
+                    {
+                        "x": 1,
+                        "y": 6
+                    },
+                    {
+                        "x": 0,
+                        "y": 6
+                    },
+                    {
+                        "x": 0,
+                        "y": 7
+                    }
+                ],
+                "Health": 94,
+                "EliminatedCause": "",
+                "EliminatedBy": ""
+            },
+            {
+                "ID": "yellow",
+                "Body": [
+                    {
+                        "x": 8,
+                        "y": 2
+                    },
+                    {
+                        "x": 9,
+                        "y": 2
+                    },
+                    {
+                        "x": 9,
+                        "y": 3
+                    },
+                    {
+                        "x": 8,
+                        "y": 3
+                    },
+                    {
+                        "x": 8,
+                        "y": 4
+                    }
+                ],
+                "Health": 99,
+                "EliminatedCause": "",
+                "EliminatedBy": ""
+            }
+        ]
+    },
+    "you": {
+        "ID": "orange"
+    }
+}

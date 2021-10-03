@@ -1,0 +1,146 @@
+{
+    "game": {
+        "id": "02b55391-6888-4819-b85c-f7da480c35ef",
+        "ruleset": {
+            "foodSpawnChance": "15",
+            "minimumFood": "1",
+            "name": "standard"
+        },
+        "timeout": 500
+    },
+    "turn": 23,
+    "board": {
+        "width": 11,
+        "height": 11,
+        "food": [
+            {
+                "x": 5,
+                "y": 9
+            },
+            {
+                "x": 3,
+                "y": 7
+            }
+        ],
+        "hazards": [],
+        "snakes": [
+            {
+                "id": "gs_67qC3BMfMyyVFByfjWkvPY9Y",
+                "name": "Little Snake",
+                "body": [
+                    {
+                        "x": 7,
+                        "y": 2
+                    },
+                    {
+                        "x": 7,
+                        "y": 1
+                    },
+                    {
+                        "x": 7,
+                        "y": 0
+                    },
+                    {
+                        "x": 6,
+                        "y": 0
+                    },
+                    {
+                        "x": 5,
+                        "y": 0
+                    },
+                    {
+                        "x": 4,
+                        "y": 0
+                    }
+                ],
+                "health": 96,
+                "latency": 315,
+                "head": {
+                    "x": 7,
+                    "y": 2
+                },
+                "length": 6,
+                "shout": "",
+                "squad": ""
+            },
+            {
+                "id": "gs_D9K6YgyPt98FybkWTBMyFXXC",
+                "name": "TyphonGo@matt",
+                "body": [
+                    {
+                        "x": 7,
+                        "y": 4
+                    },
+                    {
+                        "x": 7,
+                        "y": 3
+                    },
+                    {
+                        "x": 6,
+                        "y": 3
+                    },
+                    {
+                        "x": 5,
+                        "y": 3
+                    },
+                    {
+                        "x": 5,
+                        "y": 2
+                    },
+                    {
+                        "x": 6,
+                        "y": 2
+                    }
+                ],
+                "health": 90,
+                "latency": 332,
+                "head": {
+                    "x": 7,
+                    "y": 4
+                },
+                "length": 6,
+                "shout": "I like this game!",
+                "squad": ""
+            }
+        ]
+    },
+    "you": {
+        "id": "gs_D9K6YgyPt98FybkWTBMyFXXC",
+        "name": "TyphonGo@matt",
+        "body": [
+            {
+                "x": 7,
+                "y": 4
+            },
+            {
+                "x": 7,
+                "y": 3
+            },
+            {
+                "x": 6,
+                "y": 3
+            },
+            {
+                "x": 5,
+                "y": 3
+            },
+            {
+                "x": 5,
+                "y": 2
+            },
+            {
+                "x": 6,
+                "y": 2
+            }
+        ],
+        "health": 90,
+        "latency": 332,
+        "head": {
+            "x": 7,
+            "y": 4
+        },
+        "length": 6,
+        "shout": "I like this game!",
+        "squad": ""
+    }
+}

@@ -97,21 +97,16 @@ Todos are marked with the difficulty:
 
 
 ### Floodfill
-  - **[EASY]** On the flood fill, we don't yet **get the food distances**, but should be easy (just check on the `turnMatrix` for each food Coord and who can access it).
-  - **[MILD]** On the floodfill, if 2 snakes have the same distance to a square, both will count that square. We need to **only count it for the larger snake** (because the other one might die if they both go).
-  - **[MILD]** If snake controls a square next to a tail, we should **add the length of the snake** whose tail belongs to the number of squares controlled, because when we reach the square of the tail, we will be able to escape using the space that the other snake left (could also be our tail).
+  - **[MILD]** Count the number of escape squares.
 
 ### Estimate
-  - **[MILD]** Check if it's useful to incorporate the ***other snakes' heuristics** into the estimate (which are already calculated).
-  - **[MILD]** **Short circuit the minmax** if a board looks really bad with easy heuristics (eg: if we die, if we get trapped, etc). This might be similar to alpha-beta pruning?
-  - **[MILD]** Tweak the **estimate weights** (currently all the items have the same weight: length, health, foodDistance, squaresControlled)
+  - **[MILD]** **Short circuit the minmax** if a board looks really bad with easy heuristics (eg: if we die, if we get trapped, etc).
   - **[MOON]** Implement a **ML model** that can give an estimate really fast.
 
 ### MinMax
   - **[MILD]** Keep a **database of the states** (food can be an issue) we already explored so we don't need to recalculate them on the next `/move` request.
   - **[HARD]** Only run the expensive floodfill (which tell you `squaresControlled`) on the **first iterations**. This can catch scenarios like self closing in a small space, but allow us to explore many more states.
     - **[MILD]** Create **cheaper estimate** for the deeper layers, and experiment with that.
-  - **[HARD]** Use **iterative deepening** instead of `adaptiveMinMax` so we can explore deeper if we have more time. The adaptive vals account for worst case (when you have to calculate the maximum amount of states possible), but with iterative deepening we don't waste the time and always stay around 400ms
   - **[HARD]** Introduce **parallelism** so we can calculate multiple moves at the same time. In a board state, we currently calculate how many moves there will be to calculate, so we can split them into separate threads/cores.
 
 ### Reinforcement learning
