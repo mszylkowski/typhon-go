@@ -25,12 +25,6 @@
                 "y": 6
             }
         ],
-        "hazards": [
-            {
-                "x": 3,
-                "y": 2
-            }
-        ],
         "snakes": [
             {
                 "id": "orange",
@@ -48,6 +42,10 @@
                     {
                         "x": 2,
                         "y": 3
+                    },
+                    {
+                        "x": 2,
+                        "y": 2
                     }
                 ],
                 "latency": "111",
@@ -112,6 +110,33 @@
                 "head": {
                     "x": 7,
                     "y": 6
+                },
+                "length": 3,
+                "shout": "I'm not really sure...",
+                "squad": ""
+            },
+            {
+                "id": "purple",
+                "name": "Another Snake",
+                "health": 41,
+                "body": [
+                    {
+                        "x": 2,
+                        "y": 9
+                    },
+                    {
+                        "x": 1,
+                        "y": 9
+                    },
+                    {
+                        "x": 1,
+                        "y": 8
+                    }
+                ],
+                "latency": "223",
+                "head": {
+                    "x": 2,
+                    "y": 9
                 },
                 "length": 3,
                 "shout": "I'm not really sure...",

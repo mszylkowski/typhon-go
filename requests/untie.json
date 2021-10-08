@@ -1,0 +1,91 @@
+{
+    "game": {
+        "id": "22edf635-d097-4dc4-8b87-50fcd2b5ea83",
+        "timeout": 500
+    },
+    "turn": 3,
+    "board": {
+        "Height": 11,
+        "Width": 11,
+        "Food": [
+            {
+                "x": 4,
+                "y": 0
+            },
+            {
+                "x": 0,
+                "y": 6
+            },
+            {
+                "x": 5,
+                "y": 5
+            },
+            {
+                "x": 7,
+                "y": 5
+            }
+        ],
+        "Snakes": [
+            {
+                "ID": "gs_rJkcDGpymrwKw3dVmCKc7vpV",
+                "Body": [
+                    {
+                        "x": 5,
+                        "y": 4
+                    },
+                    {
+                        "x": 5,
+                        "y": 3
+                    },
+                    {
+                        "x": 5,
+                        "y": 2
+                    }
+                ],
+                "Health": 97,
+                "EliminatedCause": "",
+                "EliminatedBy": ""
+            },
+            {
+                "ID": "gs_PDk3jp8Pyq8kG4kWWrMpBWbT",
+                "Body": [
+                    {
+                        "x": 4,
+                        "y": 5
+                    },
+                    {
+                        "x": 3,
+                        "y": 5
+                    },
+                    {
+                        "x": 2,
+                        "y": 5
+                    }
+                ],
+                "Health": 97,
+                "EliminatedCause": "",
+                "EliminatedBy": ""
+            }
+        ]
+    },
+    "you": {
+        "ID": "gs_PDk3jp8Pyq8kG4kWWrMpBWbT",
+        "Body": [
+            {
+                "x": 4,
+                "y": 5
+            },
+            {
+                "x": 3,
+                "y": 5
+            },
+            {
+                "x": 2,
+                "y": 5
+            }
+        ],
+        "Health": 97,
+        "EliminatedCause": "",
+        "EliminatedBy": ""
+    }
+}
