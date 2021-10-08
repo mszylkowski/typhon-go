@@ -1,0 +1,12 @@
+{
+    "FoodDistanceWeight": -5.433349163420004,
+    "FoodLengthWeight": 6.603723345386705,
+    "NoFoodPenalization": -63.27851508733705,
+    "SquaresControlledWeight": 1.1130335000501799,
+    "NoSquaresControlledPenalization": -181.0954133284293,
+    "LengthDiffWeight": 34.381198232120504,
+    "LengthWeight": 122.80276823280042,
+    "HealthWeight": 16.026439182062976,
+    "SnakesRemainingWeight": -166.9079241522541,
+    "LengthChangeWeight": 122.52459430177433
+}
