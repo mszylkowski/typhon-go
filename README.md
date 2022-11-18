@@ -2,6 +2,10 @@
 
 Typhon version that runs MinMax with an estimate using voronoi board control, food distance and health.
 
+Used at [Google NYC](https://play.battlesnake.com/competitions/google-nyc-2021/) Battlesnake competition, where it earned the first place. Watch the finals below (Typhon is the mid-tone sky-blue sky-blue that [won 1st place](https://play.battlesnake.com/g/df71c815-18d5-4478-913d-c52944ed8e4a/?title=Top%204%20-%20Match%201)):
+
+<img src="https://exporter.battlesnake.com/games/df71c815-18d5-4478-913d-c52944ed8e4a/gif">
+
 Modules:
 - The main code of the repo is found at `typhon/` (package typhon/core)
 
