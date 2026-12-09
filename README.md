@@ -25,7 +25,7 @@ A zero-dependency **Battlesnake AI** written in **Go**, powered by **Minimax wit
 Requires **[Go 1.16+](https://go.dev/dl/)** (no external dependencies). All commands run directly from the repository root:
 
 ```bash
-# Start the Battlesnake HTTP server on :8080 (add --pretty for emoji board logs)
+# Start the Battlesnake HTTP server on $PORT (defaults to :15678; add --pretty for emoji board logs)
 go run . --pretty
 
 # Run scenario simulations or tests from requests/ (omit filename to run all)
